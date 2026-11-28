@@ -1,10 +1,7 @@
 name: "CI - Test Features"
 on:
-  # Weekly (Monday, 05:12 UTC): the PRs are already tested, this catches what comes from outside
-  # (new base images, new upstream versions of the tools...)
-  schedule:
-    # Not at minute 0: GitHub delays or drops the runs of the start of each hour
-    - cron: '12 5 * * 1'
+  # Manual only (GitHub never fires the `schedule` of this repository): the PRs are already tested, this catches
+  # what comes from outside (new base images, new upstream versions of the tools...)
   workflow_dispatch:
     inputs:
       features:
