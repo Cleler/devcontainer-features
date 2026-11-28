@@ -3,10 +3,12 @@
 
 usage: changelog.py <id> <version> [previous-tag]
 
-The notes are the subjects of the commits that touched the feature since the previous tag (changes.sh). The
+The notes are the subjects of the commits that touched the feature since the previous tag (changes.sh), each one
+followed by a link to its commit. The
 README of the feature, generated from NOTES.md, then gets the table too.
 """
 import os
+import re
 import subprocess
 import sys
 
@@ -15,9 +17,23 @@ previous_tag = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != "null" else "
 here = os.path.dirname(os.path.abspath(__file__))
 path = f"src/{id_}/NOTES.md"
 
-subjects = subprocess.run([os.path.join(here, "changes.sh"), id_, previous_tag],
-                          check=True, capture_output=True, text=True).stdout.split("\n")
-notes = "<br>".join(s.replace("|", "\\|") for s in subjects if s) or "No notable change"
+def repo_url():
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if repo:
+        return f"https://github.com/{repo}"
+    remote = subprocess.run(["git", "remote", "get-url", "origin"], check=True, capture_output=True, text=True).stdout.strip()
+    return "https://github.com/" + re.sub(r"^.*github\.com[:/]|\.git$", "", remote)
+
+
+url = repo_url()
+output = subprocess.run([os.path.join(here, "changes.sh"), id_, previous_tag, "--hash"],
+                        check=True, capture_output=True, text=True).stdout.split("\n")
+entries = []
+for line in output:
+    if line:
+        sha, subject = line.split(" ", 1)
+        entries.append(f"{subject.replace('|', chr(92) + '|')} ([{sha[:7]}]({url}/commit/{sha}))")
+notes = "<br>".join(entries) or "No notable change"
 row = f"| {version} | {notes} |"
 
 lines = open(path).read().split("\n")

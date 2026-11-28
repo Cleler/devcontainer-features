@@ -65,7 +65,7 @@ devcontainer features test --global-scenarios-only .                            
 feature with the git tag of its current version (`feature_<id>_<version>`):
 
 - `src/<id>/` changed since that tag (`README.md` and `NOTES.md` excluded) → patch + 1 (`.github/scripts/maintenance/plan.sh`),
-  and a line (the subjects of the commits) at the top of the **Changelog table of its `NOTES.md`** (`changelog.py`);
+  and a line (the subject of each commit, with a link to it) at the top of the **Changelog table of its `NOTES.md`** (`changelog.py`);
 - the README does not match what `NOTES.md` + `devcontainer-feature.json` generate → regenerated, after the previous step
   (`generate-docs` comes after `update-version`), so the changelog line reaches the README;
 - all of it goes in **one PR** `automated-maintenance-<date>`, created by the GitHub App, merged automatically when its checks
@@ -79,6 +79,18 @@ feature with the git tag of its current version (`feature_<id>_<version>`):
 
 **No GitHub releases, only tags**, as in `devcontainers/features`. Nothing under `test/` or `.github/` ever needs a
 version: they are invisible to a consumer of the feature.
+
+## Commit messages
+
+The first paragraph of a commit message is what ends up in the Changelog of the feature (and in the tag message), so
+write every commit with several paragraphs (`git commit -m "..." -m "..."`):
+
+1. **Subject, one line, imperative, the effect for the user of the feature**: `Support Alpine`, not `Fix install.sh`.
+   Name the feature when the commit touches several.
+2. **What the commit does**, more precisely and technically: `Fix install.sh ...`, `Move ...`.
+3. *(optional)* **Extra**: anything else the maintainer wants to say (why, a trade-off, a follow-up).
+
+Only the first paragraph is copied into the Changelog; the merge commits and the `Automated maintenance` commits are left out.
 
 ## CI
 
