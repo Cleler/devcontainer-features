@@ -2,6 +2,11 @@ name: "PR - Test Updated Features"
 on:
   pull_request:
 
+# A new commit on the PR cancels the runs of the previous one (their result is outdated)
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   detect-changes:
     runs-on: ubuntu-latest
