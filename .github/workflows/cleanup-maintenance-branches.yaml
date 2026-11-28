@@ -2,7 +2,8 @@ name: "Cleanup Maintenance Branches"
 on:
   schedule:
     # TEMPORARY, to check that the schedule works (back to '30 3 * * *' right after)
-    - cron: '*/10 * * * *'
+    # Not at minute 0: GitHub delays or drops the runs of the start of each hour
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 # Deletes the automated-maintenance-* branches that have no open PR any more (merged or closed)
