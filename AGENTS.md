@@ -16,7 +16,7 @@ test/<feature>/
 ├── scenarios.json             # optional: named scenarios (own image + options)
 └── <scenario>.sh              # one script per scenario, named after its key in scenarios.json
 test/_global/                  # scenarios that combine several features (scenarios.json + one script each)
-upstream/.devcontainer/devcontainer.json   # the upstream versions our adapted features are based on (watched by Dependabot)
+official-versions/.devcontainer/devcontainer.json   # the official versions our OFFICIAL MODIFIED features are based on (watched by Dependabot)
 ```
 
 **Features:**
@@ -33,10 +33,55 @@ upstream/.devcontainer/devcontainer.json   # the upstream versions our adapted f
 **A `dependsOn` is resolved from the published registry, never from `src/`** (see "Testing"): a dependency has to be
 released before what depends on it.
 
-**A feature adapted from an existing one** keeps the original code, adds to it instead of rewriting it, and ends its
-`NOTES.md` with a `## Source` section linking the original folder. They are kept up to date with their upstream (see "Upstream features").
+**A feature is one of two kinds**: FROM SCRATCH or OFFICIAL MODIFIED (see "Two ways to add a feature"). An OFFICIAL
+MODIFIED one ends its `NOTES.md` with a `## Source` section linking the official folder, and is kept up to date with the
+official version (see "Official versions").
 
 **install.sh:** `bash` shebang · root check · package manager detection (`apt`, `dnf`/`yum`/`microdnf`, `apk`) · idempotent.
+
+## Two ways to add a feature
+
+Every feature of this repository is of one of these two kinds. Decide which one it is before writing anything.
+
+### 1. FROM SCRATCH
+
+You have an idea that nobody has implemented (no official or community feature does it): you write it from A to Z, with
+the right tests. Follow "Adding a new feature — checklist" below. There is nothing to register for the synchronisation:
+the feature is ours alone, and its versions come from the maintenance (`claude`, `claude-plugin-devcontainer`,
+`shell-history`).
+
+First look for an existing feature (`ghcr.io/devcontainers/features/*`, `ghcr.io/devcontainers-extra/features/*`,
+`anthropics/devcontainer-features`). If one does the whole job, depend on it instead of writing another. If one does most
+of it but you need a change, it is an OFFICIAL MODIFIED feature.
+
+### 2. OFFICIAL MODIFIED
+
+The feature already exists officially, but you need a change (Alpine support, a `dependsOn`...): you take **exactly the
+official version** and make the necessary modifications on top (`node`, `docker-outside-of-docker`, `claude-code`).
+
+1. Copy `src/<id>` and `test/<id>` from the official repository at the tag of its **latest** version
+   (`feature_<id>_<version>`), unchanged, with all its official tests and scenarios.
+2. Register that version, exactly, in `official-versions/.devcontainer/devcontainer.json`
+   (`ghcr.io/<owner>/<repo>/<id>:<version>`): it is the base of every later merge, and Dependabot watches it.
+3. Make your modifications, following the rules below.
+4. Keep `NOTES.md` as ours: describe what differs from the official feature (in `How it works`) and end it with `## Source`.
+5. Wire it like any new feature (checklist below).
+
+From then on, each new official tag is merged into the copy by the [sync-official-versions](.github/workflows/sync-official-versions.yaml)
+workflow (see "Official versions"). **Develop the modifications so that this merge stays easy:**
+
+- **Add, don't rewrite.** Wrap or extend the official code; don't reformat, re-indent, rename, reorder or move code or
+  files, and keep the official names of functions and variables. A line you change is a possible conflict.
+- **Small, local changes**, each one with a comment saying it differs from the official feature. Removing official code is
+  allowed when it is needed (`claude-code` no longer installs Node.js), but say so in `NOTES.md`.
+- **`devcontainer-feature.json`** is merged key by key: `id`, `version`, `documentationURL` and `licenseURL` are ours (our
+  `version` is independent of the official one); for the other keys, add yours and leave the official values as they are.
+- **Tests**: keep the official ones. Add yours as new files (`alpine.sh`) and new keys at the end of `scenarios.json`; don't
+  edit an official script unless you have to. A scenario that uses the official `node` feature must use ours instead
+  (`dependsOn` would install both).
+- **Markdown is not merged**: `NOTES.md` is ours and `README.md` is generated. If an official version documents a new option
+  in its `NOTES.md`, copy what is useful by hand.
+- A file you delete from the copy stays deleted: the merge leaves it alone.
 
 ## Testing
 
@@ -81,23 +126,25 @@ feature with the git tag of its current version (`feature_<id>_<version>`):
 **No GitHub releases, only tags**, as in `devcontainers/features`. Nothing under `test/` or `.github/` ever needs a
 version: they are invisible to a consumer of the feature.
 
-## Upstream features
+## Official versions
 
-`node`, `claude-code` and `docker-outside-of-docker` are adapted from official features. The versions they are based on are
-the ones in `upstream/.devcontainer/devcontainer.json` (a `devcontainer.json` that only lists them). **Dependabot**
-(`.github/dependabot.yml`, ecosystem `devcontainers`) watches those versions: when upstream publishes a new one it opens a PR
-that changes the version in that file. The [sync-upstream](.github/workflows/sync-upstream.yaml) workflow then, on that PR:
+The OFFICIAL MODIFIED features (`node`, `claude-code`, `docker-outside-of-docker`) are based on the official versions listed in
+`official-versions/.devcontainer/devcontainer.json` (a `devcontainer.json` that only lists them, with exact versions).
+**Dependabot** (`.github/dependabot.yml`, ecosystem `devcontainers`) watches those versions: when a new one is published it
+opens a PR that changes the version in that file. The [sync-official-versions](.github/workflows/sync-official-versions.yaml)
+workflow then, on that PR:
 
-- merges three ways (`.github/scripts/upstream/sync.py`) what changed upstream between the two versions (the tags
-  `feature_<id>_<version>` of the upstream repository) into `src/<id>` and `test/<id>`: our additions are kept, the JSON files
-  are merged key by key (`id`, `version`, `documentationURL` and `licenseURL` stay ours), the Markdown files are left alone;
-- pushes the result on the PR (so that the tests of the feature run) and comments what it did, with the upstream commits;
-- on a conflict, writes nothing, comments the files to merge by hand and fails.
+- merges three ways (`.github/scripts/official-versions/sync.py`) what changed in the official feature between the two versions
+  (the tags `feature_<id>_<version>` of its repository) into `src/<id>` and `test/<id>`: our modifications are kept, the JSON
+  files are merged key by key (`id`, `version`, `documentationURL` and `licenseURL` stay ours), the Markdown files are left alone;
+- pushes the result on the PR (so that the tests of the feature run) and comments what it did, with the official commits;
+- on a conflict, writes nothing, comments the files to merge by hand and fails. It is not a Git conflict: resolve it by
+  editing the files on the branch of the PR and pushing (Dependabot then no longer rebases the PR; `@dependabot recreate`
+  starts it over).
 
-Merge the PR once its checks pass: the maintenance then increments the version of our feature and fills its changelog.
-**To adapt another feature**, copy it from the tag of its latest version, add it to `upstream/.devcontainer/devcontainer.json`
-with that exact version, and end its `NOTES.md` with a `## Source` section. The workflow needs `APP_ID` and `APP_PRIVATE_KEY`
-among the **Dependabot** secrets too (a Dependabot PR doesn't see the other ones).
+Merge the PR once its checks pass: the maintenance then increments the version of our feature (if `src/` changed) and fills its
+changelog. The workflow needs `APP_ID` and `APP_PRIVATE_KEY` among the **Dependabot** secrets too (a Dependabot PR doesn't see
+the other ones). Two Dependabot PRs on the same file can conflict: `@dependabot recreate` on the second one.
 
 ## Commit messages
 
@@ -120,8 +167,8 @@ Workflows are in `.github/workflows/` (GitHub doesn't read subfolders; the reusa
 | `lint-and-validate.yaml` | PR, manual | `shellchecker` (shellcheck, severity error, `src/**/*.sh`) and `validate` (schema of the `devcontainer-feature.json`). If one fails, `cancel-others` cancels the other runs of the commit |
 | `test-pr.yaml` | PR | `detect-changes` (paths-filter, README/NOTES ignored) then `test-autogenerated`, `test-scenarios`, `test-global`, each one a call to `_test-*.yaml` |
 | `release-pr.yaml` | PR | calls `_publish.yaml`: publishes only on the `automated-maintenance-*` PRs; the `release / check` exists on every PR |
-| `test-all.yaml` | manual | the same three blocks on every feature (catches what comes from outside: new base images, new upstream versions) |
-| `sync-upstream.yaml` | PR of Dependabot on `upstream/` | merges the upstream changes into `src/` and `test/` and pushes them on the PR (see "Upstream features") |
+| `test-all.yaml` | manual | the same three blocks on every feature (catches what comes from outside: new base images, new official versions) |
+| `sync-official-versions.yaml` | PR of Dependabot on `official-versions/` | merges the official changes into `src/` and `test/` and pushes them on the PR (see "Official versions") |
 | `automated-maintenance.yaml` | push on `main`, manual | see "Versions, publication and tags" |
 | `linter-manual.yaml` | manual | shellcheck on a chosen path and severity |
 
@@ -135,10 +182,12 @@ Workflows are in `.github/workflows/` (GitHub doesn't read subfolders; the reusa
   needs *Allow auto-merge*.
 - The maintenance publishes **before** the merge (from the PR branch: the tag is on the PR head commit); a PR that is
   closed without merging leaves its version published.
-- The `automated-maintenance-*` branches are deleted by *Automatically delete head branches* (repository settings) once their PR is merged; a ruleset (*Restrict deletions*, every branch except `automated-maintenance-*`) stops that setting from deleting the other branches. Nobody is in the bypass list of that ruleset: to delete one of them by hand, set the ruleset to *Disabled* for a moment. A `schedule` trigger never fires on this repository, so no workflow is scheduled.
+- The `automated-maintenance-*` branches are deleted by *Automatically delete head branches* (repository settings) once their PR is merged; a ruleset (*Restrict deletions*, every branch except `automated-maintenance-*` and `dependabot/**/*`) stops that setting from deleting the other branches. Nobody is in the bypass list of that ruleset: to delete one of them by hand, set the ruleset to *Disabled* for a moment. A `schedule` trigger never fires on this repository, so no workflow is scheduled.
 - The tests of a feature don't run for a change of its `README.md`/`NOTES.md` only: `detect-changes` skips them.
 
 ## Adding a new feature — checklist
+
+For both kinds (for an OFFICIAL MODIFIED feature, steps 1 and 2 come from the official copy: see "Two ways to add a feature").
 
 1. `src/<name>/devcontainer-feature.json` + `install.sh` + `NOTES.md` (then generate the README: see below).
 2. `test/<name>/test.sh` (+ `scenarios.json` and scripts for what is specific to a distribution or an option).

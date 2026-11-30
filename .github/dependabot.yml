@@ -1,9 +1,9 @@
 version: 2
 updates:
-  # The versions of the upstream features (node, docker-outside-of-docker, claude-code) that our copies in src/ are
-  # based on: a PR bumps one of them, and sync-upstream.yaml merges the upstream changes into src/ and test/.
+  # The official versions (node, docker-outside-of-docker, claude-code) that our copies in src/ are based on: a PR
+  # bumps one of them, and sync-official-versions.yaml merges the official changes into src/ and test/.
   - package-ecosystem: "devcontainers"
     # Not under .github/: Dependabot's PRs are refused for files there
-    directory: "/upstream"
+    directory: "/official-versions"
     schedule:
       interval: "daily"
