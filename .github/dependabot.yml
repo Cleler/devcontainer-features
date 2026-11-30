@@ -1,7 +1,7 @@
 version: 2
 updates:
-  # Test: do the exact versions of the features in .github/upstream get bumped?
+  # Test: do the exact versions of the features in upstream/ get bumped?
   - package-ecosystem: "devcontainers"
-    directory: "/.github/upstream"
+    directory: "/upstream"
     schedule:
       interval: "daily"
