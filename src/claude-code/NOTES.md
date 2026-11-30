@@ -15,7 +15,7 @@ your `devcontainer.json`:
 
 ## How it works
 
-The script checks that `node` and `npm` are there, then installs `@anthropic-ai/claude-code` globally with npm.
+The script installs the packages of the optional [firewall](#optional-network-firewall) (`iptables`, `ipset`, `jq`, `curl`...) and its script, checks that `node` and `npm` are there, then installs `@anthropic-ai/claude-code` globally with npm.
 
 It is a copy of the official [`claude-code`](https://github.com/anthropics/devcontainer-features/tree/main/src/claude-code)
 feature with two changes: it depends on the [`node`](../node) feature of this repository (`dependsOn`) instead of
@@ -25,6 +25,28 @@ and yum code of the official `install.sh` is removed: `node` handles those distr
 Why: the official feature only runs after the official `node` feature. With another `node` feature, nothing orders
 the installation, and `claude-code` can run before Node.js is there (its own best-effort installation of Node.js
 fails on recent Ubuntu). Here `node` is always installed first.
+
+## Optional network firewall
+
+This feature includes a network firewall script that you can optionally enable to restrict outbound traffic to only
+essential services (GitHub, npm registry, Anthropic API, etc.). The packages it needs (`iptables`, `ipset`, `jq`, `curl`,
+`aggregate`, and a DNS tool) are always installed, but the firewall is not enabled by default. To enable it, add these to
+your `devcontainer.json`:
+
+```json
+"runArgs": [
+    "--cap-add=NET_ADMIN",
+    "--cap-add=NET_RAW"
+],
+"postCreateCommand": "sudo /usr/local/bin/init-firewall.sh"
+```
+
+The firewall is initialized when the container starts, blocking all outbound connections except to essential services:
+GitHub (API, Git and web), the npm registry, the Anthropic API, Sentry.io and Statsig. It uses `iptables` and `ipset` to
+build a whitelist of allowed domains and IP addresses, allow the established connections and the outbound DNS and SSH,
+and block everything else. To allow other domains, modify the script at `/usr/local/bin/init-firewall.sh`.
+Unlike the official script, a domain that does not resolve (`statsig.anthropic.com` no longer does) is skipped with a
+warning instead of stopping the firewall.
 
 ## Changelog
 
