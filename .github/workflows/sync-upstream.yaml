@@ -1,0 +1,68 @@
+name: "PR - Sync Upstream Features"
+on:
+  pull_request:
+    paths:
+      - 'upstream/**'
+
+# Dependabot watches the versions of the upstream features listed in upstream/.devcontainer/devcontainer.json and opens
+# a PR that bumps one of them. This workflow then merges the upstream changes between the two versions into our copy
+# (src/<id> and test/<id>, see .github/scripts/upstream/sync.py), pushes the result on the PR and comments it. The push
+# is made with the token of the GitHub App so that the tests of the feature run on the PR.
+#
+# The PR runs with the *Dependabot* secrets (Settings > Secrets and variables > Dependabot): APP_ID and APP_PRIVATE_KEY
+# must be defined there too.
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: sync
+    # Only for the PR that Dependabot opens (or rebases): the push of this job is made by the App, not by Dependabot
+    if: github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Token of the GitHub App"
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+
+      - name: "Merge the upstream changes into our copy"
+        id: sync
+        run: |
+          git show "${{ github.event.pull_request.base.sha }}:upstream/.devcontainer/devcontainer.json" > "${RUNNER_TEMP}/before.json"
+          status=0
+          python3 .github/scripts/upstream/sync.py "${RUNNER_TEMP}/before.json" upstream/.devcontainer/devcontainer.json > /dev/null || status=$?
+          echo "status=${status}" >> "${GITHUB_OUTPUT}"
+          # A file (src, test) changed in the working tree? (the report and the commit message are untracked files)
+          if [ -n "$(git status --porcelain -- src test)" ]; then echo "changed=true" >> "${GITHUB_OUTPUT}"; fi
+          # Whatever happened, the PR gets the report
+          [ ! -f upstream-report.md ] || cat upstream-report.md >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: "Push the merged files on the PR"
+        if: steps.sync.outputs.changed == 'true' && steps.sync.outputs.status == '0'
+        run: |
+          git config user.name 'cleler-devcontainer-bot[bot]'
+          git config user.email 'cleler-devcontainer-bot[bot]@users.noreply.github.com'
+          git add src test
+          git commit -q -F upstream-commit.txt
+          git push origin "HEAD:${{ github.head_ref }}"
+
+      - name: "Comment the report on the PR"
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        if: hashFiles('upstream-report.md') != ''
+        run: gh pr comment "${{ github.event.pull_request.number }}" --edit-last --create-if-none --body-file upstream-report.md
+
+      - name: "Fail on a conflict"
+        if: steps.sync.outputs.status != '0'
+        run: |
+          echo "::error::The upstream changes conflict with our copy (or the script failed): see the comment on the PR and the log"
+          exit 1
