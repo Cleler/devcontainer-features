@@ -143,6 +143,6 @@ devcontainer features test -f <name> .
 
 ## 5. Commit and PR
 
-Only if explicitly asked to commit *this turn*. Write the message in several paragraphs (`git commit -m "<subject>" -m "<what the commit does>"`): the first one, imperative and about the effect for the user, is what the Changelog shows (see `AGENTS.md`, "Commit messages"). Work on a branch, push, open a PR to `main`, then enable auto-merge
-(`gh pr merge --auto --merge`): the ruleset of `main` requires `shellchecker`, `validate` and the `check` jobs of the
+Only if explicitly asked to commit *this turn*. Write the message in several paragraphs (`git commit -m "<subject>" -m "<what the commit does>"`): the first one, imperative and about the effect for the user, is what the Changelog shows (see `AGENTS.md`, "Commit messages"). Work on a branch, push, open a PR to `main`: the GitHub App enables the
+auto-merge by itself (don't do it with your own account, see `AGENTS.md`), and the ruleset of `main` requires `shellchecker`, `validate` and the `check` jobs of the
 test workflows. The Automated Maintenance workflow then does the rest (README, version, tag) after the merge.
