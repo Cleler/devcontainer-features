@@ -125,7 +125,7 @@ Publishing is automatic. After each push on `main`, the [Automated Maintenance](
 - puts both in one pull request (`automated-maintenance-<date>`), merged automatically once its checks pass, whose `release / check` publishes the new versions to GHCR with one annotated tag per feature (`feature_<id>_<version>`),
 - publishes directly a feature whose version has no tag yet (a new feature, a version you incremented yourself).
 
-It needs a GitHub App (secrets `APP_ID` and `APP_PRIVATE_KEY`, with the *Contents* and *Pull requests* write permissions, installed on this repository) and *Allow auto-merge* in the repository settings. By default, GHCR packages are `private`: mark each one as `public` in its package settings.
+It needs a GitHub App (secrets `APP_ID` and `APP_PRIVATE_KEY`, with the *Contents* and *Pull requests* write permissions, installed on this repository) and *Allow auto-merge* in the repository settings (the App enables the auto-merge of every PR, see `auto-merge.yaml`). By default, GHCR packages are `private`: mark each one as `public` in its package settings.
 
 ## Contributing
 
