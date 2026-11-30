@@ -1,7 +1,7 @@
 name: "CI - Test Features"
 on:
   # Manual only (GitHub never fires the `schedule` of this repository): the PRs are already tested, this catches
-  # what comes from outside (new base images, new upstream versions of the tools...)
+  # what comes from outside (new base images, new official versions of the tools...)
   workflow_dispatch:
     inputs:
       features:

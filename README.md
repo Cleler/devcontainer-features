@@ -88,16 +88,30 @@ Each feature documents its options and its requirements in its own README.
 
 ## Dependency Graph
 
-An arrow means "depends on": the feature at the end of the arrow is installed along with the other one.
+A solid arrow means "depends on": the feature at the end of the arrow is installed along with the other one. A dashed arrow means "adapted from": the feature is a copy of the official one, kept up to date with it (see "Official versions" in [AGENTS.md](./AGENTS.md)).
 
 ```mermaid
 flowchart BT
+    subgraph official["Official versions"]
+        subgraph anthropics["anthropics"]
+            official-claude-code["claude-code"]
+        end
+        subgraph devcontainers["devcontainers"]
+            official-node["node"]
+            official-docker["docker-outside-of-docker"]
+        end
+    end
+
     node["node"]
     docker["docker-outside-of-docker"]
     shell-history["shell-history"]
     claude-code["claude-code"] --> node
     claude["claude"] --> claude-code
     claude-plugin-devcontainer["claude-plugin-devcontainer"] --> claude
+
+    node -.-> official-node
+    docker -.-> official-docker
+    claude-code -.-> official-claude-code
 ```
 
 ## Development

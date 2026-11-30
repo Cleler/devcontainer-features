@@ -14,8 +14,11 @@ step-by-step version.
 - `ls src/` for the current list of features (don't hardcode it, it drifts) and read the features table of `AGENTS.md`.
 - Check whether an official or community feature already does this (`ghcr.io/devcontainers/features/*`,
   `ghcr.io/devcontainers-extra/features/*`). If it covers the whole need, depend on it instead of reimplementing it.
-- If the feature is adapted from an existing one, keep the original code and only add to it, so that an update of the
-  original stays a small diff.
+- Decide which kind of feature it is (`AGENTS.md`, "Two ways to add a feature"): **FROM SCRATCH** (nobody has done it: write
+  it from A to Z with its tests) or **OFFICIAL MODIFIED** (it exists officially but needs a change: copy the official
+  version exactly, register it in `official-versions/.devcontainer/devcontainer.json`, and add your modifications so that a new
+  official tag merges easily: add, don't rewrite). The rest of this skill is for FROM SCRATCH; for OFFICIAL MODIFIED, read that
+  section of `AGENTS.md` first.
 - A `dependsOn` is resolved from the **published** registry, never from `src/`: if the new feature depends on another
   feature of this repository that isn't released yet, release that one first, in its own PR.
 
@@ -65,7 +68,7 @@ fi
 
 - Write the documentation in `NOTES.md`; never edit `README.md`. Skeleton, keep the sections that apply:
   `## Requirements`, `## How it works`, `## Supported distributions`, `## Changelog`, then `## Source` for a feature
-  adapted from another one.
+  adapted from an official one (OFFICIAL MODIFIED).
 - End with the changelog, a table whose newest line is first. The maintenance adds a line for each new version by
   itself; write the first one:
 
@@ -76,7 +79,7 @@ fi
 | ------- | ----- |
 | 1.0.0 | Initial version |
 ```
-- If the feature is adapted from another one, end `NOTES.md` with a `## Source` section (after the changelog) linking the original folder.
+- If the feature is OFFICIAL MODIFIED, end `NOTES.md` with a `## Source` section (after the changelog) linking the original folder.
 - Generate the README, then restore the footer line the workflow writes (full GitHub URL instead of the relative link
   the local CLI writes):
 

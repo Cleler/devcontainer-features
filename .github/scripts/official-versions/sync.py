@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Merges the changes of an upstream feature (between two of its versions) into our copy of it.
+"""Merges the changes of an official feature (between two of its versions) into our copy of it.
 
 usage: sync.py <tracking-json-before> <tracking-json-after>
 
-The two files are upstream/.devcontainer/devcontainer.json before and after the Dependabot bump. For every feature
-whose version changed (ghcr.io/<owner>/<repo>/<id>:<old> -> <new>) the files of the upstream feature at the tag
+The two files are official-versions/.devcontainer/devcontainer.json before and after the Dependabot bump. For every feature
+whose version changed (ghcr.io/<owner>/<repo>/<id>:<old> -> <new>) the files of the official feature at the tag
 feature_<id>_<old> (the base), at feature_<id>_<new> and ours are merged three ways:
 
   - src/<id>/ and test/<id>/ (the Markdown files are left alone: NOTES.md is ours, README.md is generated);
@@ -14,8 +14,8 @@ feature_<id>_<old> (the base), at feature_<id>_<new> and ours are merged three w
 Nothing is written when a file conflicts (exit code 2): the report says which ones. Otherwise the merged files are
 written in the working tree, and these files are written next to the script's working directory:
 
-  upstream-report.md    what happened, for a comment on the PR
-  upstream-commit.txt   the message of the commit (see 'Commit messages' in AGENTS.md); absent when nothing changed
+  official-versions-report.md    what happened, for a comment on the PR
+  official-versions-commit.txt   the message of the commit (see 'Commit messages' in AGENTS.md); absent when nothing changed
 """
 import json
 import os
@@ -33,7 +33,7 @@ def run(*cmd, cwd=None, check=True):
 
 
 def jmerge(b, o, t, path, conflicts):
-    """Three-way merge of JSON values, ours (o) winning where nothing changed upstream."""
+    """Three-way merge of JSON values, ours (o) winning where nothing changed in the official version."""
     if o == t or t == b:
         return o
     if o == b:
@@ -64,7 +64,7 @@ def merge_text(base, ours, theirs):
         return r.stdout, r.returncode
 
 
-class Upstream:
+class Official:
     def __init__(self, owner, repo, id_, old, new):
         self.id, self.old, self.new = id_, f"feature_{id_}_{old}", f"feature_{id_}_{new}"
         self.slug = f"{owner}/{repo}"
@@ -88,7 +88,7 @@ class Upstream:
 
 def sync_feature(ref, old, new):
     owner, repo, id_ = re.fullmatch(r"ghcr\.io/([^/]+)/([^/]+)/([^/]+)", ref).groups()
-    up = Upstream(owner, repo, id_, old, new)
+    up = Official(owner, repo, id_, old, new)
     prefixes = [f"src/{id_}", f"test/{id_}"]
 
     paths = up.files(up.old, prefixes) | up.files(up.new, prefixes)
@@ -102,16 +102,16 @@ def sync_feature(ref, old, new):
         b, t = up.show(up.old, p), up.show(up.new, p)
         o = open(p, "rb").read() if os.path.exists(p) else None
         if t == b:
-            continue  # unchanged upstream
+            continue  # unchanged in the official version
         if o is None and b is None:
-            writes[p] = t  # added upstream
+            writes[p] = t  # added in the official version
         elif o is None:
             skipped.append(p)  # we don't have it (not copied or removed on purpose): left alone
         elif t is None:
             if o == b:
                 deletes.append(p)
             else:
-                conflicts.append(f"`{p}`: removed upstream but modified in our copy")
+                conflicts.append(f"`{p}`: removed in the official version but modified in our copy")
         elif o == b:
             writes[p] = t
         elif p.endswith(".json"):
@@ -132,7 +132,7 @@ def sync_feature(ref, old, new):
                 conflicts.append(f"`{p}`: {n} conflicting block(s)")
             elif merged != o:
                 writes[p] = merged
-    notes = [f"{len(skipped)} file(s) changed upstream are not in our copy (not copied or removed on purpose): left alone"] if skipped else []
+    notes = [f"{len(skipped)} file(s) changed in the official version are not in our copy (not copied or removed on purpose): left alone"] if skipped else []
     return up, writes, deletes, notes, conflicts
 
 
@@ -163,30 +163,30 @@ def main(before_path, after_path):
             changed_ids.append(up.id)
             commit.append((up, sorted(writes) + deletes))
         else:
-            report.append("Nothing to change: our copy already contains these upstream changes.")
+            report.append("Nothing to change: our copy already contains these official changes.")
         report += [f"- {n}" for n in notes]
         subjects = up.log([f"src/{up.id}", f"test/{up.id}"])
         if subjects:
-            report.append("\nUpstream commits:\n")
+            report.append("\nOfficial commits:\n")
             report += [f"- {s}" for s in subjects]
         report.append("")
     if not bumps:
         report.append("No feature of the tracking file changed version.")
-    open("upstream-report.md", "w").write("\n".join(report) + "\n")
+    open("official-versions-report.md", "w").write("\n".join(report) + "\n")
 
     if commit and not conflicted:
         ids = ", ".join(u.id for u, _ in commit)
         versions = ", ".join(u.new.rsplit("_", 1)[1] for u, _ in commit)
-        parts = [f"Sync {ids} with upstream {versions}"]
+        parts = [f"Sync {ids} with official version {versions}"]
         parts.append("\n".join(f"Merge the changes of {u.slug} between {u.old} and {u.new} into src/{u.id} and test/{u.id}: "
                                + ", ".join(f.split("/", 2)[-1] for f in fs) + "." for u, fs in commit))
         subjects = [f"* {s}" for u, _ in commit for s in u.log([f"src/{u.id}", f"test/{u.id}"])]
         if subjects:
-            parts.append("Upstream commits:\n" + "\n".join(subjects))
-        open("upstream-commit.txt", "w").write("\n\n".join(parts) + "\n")
-    elif os.path.exists("upstream-commit.txt"):
-        os.remove("upstream-commit.txt")
-    print(open("upstream-report.md").read())
+            parts.append("Official commits:\n" + "\n".join(subjects))
+        open("official-versions-commit.txt", "w").write("\n\n".join(parts) + "\n")
+    elif os.path.exists("official-versions-commit.txt"):
+        os.remove("official-versions-commit.txt")
+    print(open("official-versions-report.md").read())
     return 2 if conflicted else 0
 
 
