@@ -45,6 +45,8 @@ The firewall is initialized when the container starts, blocking all outbound con
 GitHub (API, Git and web), the npm registry, the Anthropic API, Sentry.io and Statsig. It uses `iptables` and `ipset` to
 build a whitelist of allowed domains and IP addresses, allow the established connections and the outbound DNS and SSH,
 and block everything else. To allow other domains, modify the script at `/usr/local/bin/init-firewall.sh`.
+Unlike the official script, a domain that does not resolve (`statsig.anthropic.com` no longer does) is skipped with a
+warning instead of stopping the firewall.
 
 ## Changelog
 

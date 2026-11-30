@@ -60,8 +60,10 @@ for domain in \
     echo "Resolving $domain..."
     ips=$(dig +short A "$domain")
     if [ -z "$ips" ]; then
-        echo "ERROR: Failed to resolve $domain"
-        exit 1
+        # Changed from the official script, which exits here: a domain that doesn't resolve any more
+        # (statsig.anthropic.com doesn't) must not keep the firewall from starting.
+        echo "WARNING: Failed to resolve $domain, skipping it"
+        continue
     fi
     
     while read -r ip; do
