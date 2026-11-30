@@ -3,7 +3,7 @@
     "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
     "features": {
         "ghcr.io/devcontainers/features/node:2.1.2": {},
-        "ghcr.io/devcontainers/features/docker-outside-of-docker:1.10.2": {},
+        "ghcr.io/devcontainers/features/docker-outside-of-docker:1.10.3": {},
         "ghcr.io/anthropics/devcontainer-features/claude-code:1.0.4": {}
     }
 }
