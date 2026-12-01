@@ -73,6 +73,7 @@ Exclude a bundled **VS Code extension** by prefixing its ID with `-`, or (when s
 
 | Version | Notes |
 | ------- | ----- |
+| 1.1.1 | Install Node.js on Alpine when the latest release has no musl build yet ([0530f64](https://github.com/Cleler/devcontainer-features/commit/0530f64139d89cf66ff0bb10ded7ffbba2468a87)) |
 | 1.1.0 | Add docker-outside-of-docker, and bump the other features to 1.1.0 |
 | 1.0.0 | Initial version: the official `node` feature, with Alpine (apk) support |
 
