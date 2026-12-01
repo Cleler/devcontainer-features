@@ -1,0 +1,29 @@
+{
+  "id": "github-dev",
+  "version": "1.0.0",
+  "name": "GitHub Development Environment",
+  "description": "GitHub CLI (gh) and GitHub VS Code platform extensions (Pull Requests & Issues, GitHub Actions).",
+  "documentationURL": "https://github.com/Cleler/devcontainer-features/tree/main/src/github-dev",
+  "licenseURL": "https://github.com/Cleler/devcontainer-features/blob/main/LICENSE",
+  "dependsOn": {
+    "ghcr.io/Cleler/devcontainer-features/github-cli:1": {}
+  },
+  "mounts": [
+    {
+      "source": "${localEnv:HOME}/.config/gh/hosts-devcontainer.yml",
+      "target": "/home/vscode/.config/gh/hosts.yml",
+      "type": "bind"
+    }
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "github.vscode-pull-request-github",
+        "github.vscode-github-actions"
+      ]
+    }
+  },
+  "installsAfter": [
+    "ghcr.io/devcontainers/features/common-utils"
+  ]
+}

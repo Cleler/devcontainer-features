@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # The official versions (node, docker-outside-of-docker, github-cli, claude-code) that our copies in src/ are based on: a PR
+  # The official versions (node, docker-outside-of-docker, github-cli, github-dev, claude-code) that our copies in src/ are based on: a PR
   # bumps one of them, and sync-official-versions.yaml merges the official changes into src/ and test/.
   - package-ecosystem: "devcontainers"
     # Not under .github/: Dependabot's PRs are refused for files there

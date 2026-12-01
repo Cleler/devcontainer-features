@@ -66,6 +66,12 @@ The GitHub CLI (`gh`), with its extensions.
 
 [📖 Documentation](./src/github-cli/README.md)
 
+### github-dev
+
+The GitHub CLI (via `github-cli`) and the GitHub extensions of the editor (Pull Requests & Issues, GitHub Actions), with `gh` authenticated from `GH_TOKEN` / `GITHUB_TOKEN`.
+
+[📖 Documentation](./src/github-dev/README.md)
+
 ### node
 
 Node.js (via nvm), yarn and pnpm.
@@ -104,6 +110,7 @@ Each feature documents its options and its requirements in its own README.
 | [common](./src/common) | Base of a development container: user `vscode` with sudo, git, Oh My Bash!, shell history | `shell-history`, `common-utils` (official), `git` (official) | [README](./src/common/README.md) |
 | [docker-outside-of-docker](./src/docker-outside-of-docker) | Docker CLI (Buildx, Compose) using the host's Docker socket | — | [README](./src/docker-outside-of-docker/README.md) |
 | [github-cli](./src/github-cli) | GitHub CLI (`gh`) and its extensions | — | [README](./src/github-cli/README.md) |
+| [github-dev](./src/github-dev) | GitHub CLI and GitHub extensions of the editor, `gh` authenticated from a token | `github-cli` | [README](./src/github-dev/README.md) |
 | [node](./src/node) | Node.js via nvm, yarn, pnpm | — | [README](./src/node/README.md) |
 | [shell-history](./src/shell-history) | Shell history (bash, zsh) kept across rebuilds, one per project | — | [README](./src/shell-history/README.md) |
 
@@ -124,11 +131,15 @@ flowchart BT
             official-git["git"]
             official-github-cli["github-cli"]
         end
+        subgraph helpers4["helpers4"]
+            official-github-dev["github-dev"]
+        end
     end
 
     node["node"]
     docker["docker-outside-of-docker"]
     github-cli["github-cli"]
+    github-dev["github-dev"] --> github-cli
     shell-history["shell-history"]
     common["common"] --> shell-history
     common --> official-common-utils
@@ -141,6 +152,7 @@ flowchart BT
     node -.-> official-node
     docker -.-> official-docker
     github-cli -.-> official-github-cli
+    github-dev -.-> official-github-dev
     claude-code -.-> official-claude-code
 ```
 
