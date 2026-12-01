@@ -51,6 +51,10 @@ jobs:
               - './**/github-cli/**'
               - '!**/README.md'
               - '!**/NOTES.md'
+            github-dev:
+              - './**/github-dev/**'
+              - '!**/README.md'
+              - '!**/NOTES.md'
             node:
               - './**/node/**'
               - '!**/README.md'
