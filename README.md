@@ -24,6 +24,12 @@ The features are independent of each other. When one needs another, it declares 
 
 ## Features
 
+### alpine-fix-dev-containers-oss-extension
+
+Makes the VSCodium server installed by the dev-containers-oss extension work in an Alpine container, by replacing its glibc build with the musl one (does nothing on other distributions).
+
+[📖 Documentation](./src/alpine-fix-dev-containers-oss-extension/README.md)
+
 ### claude
 
 Claude Code (CLI and VS Code extension) with a configuration shared between all devcontainers and independent from the host's own installation.
@@ -79,6 +85,7 @@ Each feature documents its options and its requirements in its own README.
 
 | Feature | Description | Depends on | Documentation |
 |---------|-------------|------------|---------------|
+| [alpine-fix-dev-containers-oss-extension](./src/alpine-fix-dev-containers-oss-extension) | Makes the dev-containers-oss extension's VSCodium server work on Alpine (musl build instead of glibc) | — | [README](./src/alpine-fix-dev-containers-oss-extension/README.md) |
 | [claude](./src/claude) | Claude Code CLI + VS Code extension, configuration shared between all devcontainers | `claude-code` | [README](./src/claude/README.md) |
 | [claude-code](./src/claude-code) | Claude Code CLI | `node` | [README](./src/claude-code/README.md) |
 | [claude-plugin-devcontainer](./src/claude-plugin-devcontainer) | Claude Code plugin with skills and agents for working in a devcontainer | `claude` | [README](./src/claude-plugin-devcontainer/README.md) |
@@ -105,6 +112,7 @@ flowchart BT
     node["node"]
     docker["docker-outside-of-docker"]
     shell-history["shell-history"]
+    alpine-fix["alpine-fix-dev-containers-oss-extension"]
     claude-code["claude-code"] --> node
     claude["claude"] --> claude-code
     claude-plugin-devcontainer["claude-plugin-devcontainer"] --> claude
