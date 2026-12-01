@@ -47,6 +47,10 @@ jobs:
               - './**/docker-outside-of-docker/**'
               - '!**/README.md'
               - '!**/NOTES.md'
+            github-cli:
+              - './**/github-cli/**'
+              - '!**/README.md'
+              - '!**/NOTES.md'
             node:
               - './**/node/**'
               - '!**/README.md'
