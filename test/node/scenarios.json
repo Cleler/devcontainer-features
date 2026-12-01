@@ -283,5 +283,13 @@
         "features": {
             "node": {}
         }
+    },
+    "alpine_partial_version": {
+        "image": "mcr.microsoft.com/devcontainers/base:alpine",
+        "features": {
+            "node": {
+                "version": "24"
+            }
+        }
     }
 }

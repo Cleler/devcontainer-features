@@ -352,6 +352,30 @@ elif [ "${NODE_VERSION}" = "latest" ]; then
     export NODE_VERSION="node"
 fi
 
+# Differs from the official feature: on Alpine, resolve the version ourselves, among the builds the mirror really has.
+# nvm resolves 'lts/*', 'node' or '24' with the index of the mirror, which lists a release as soon as it is out, while its
+# musl build comes later (or never): nvm then fails with a 404. The index has one release per line, the newest first.
+if [ "${ADJUSTED_ID}" = "alpine" ] && [ -n "${NODE_VERSION}" ]; then
+    case "$(uname -m)" in
+        x86_64) musl_files_entry='"linux-x64-musl"' ;;
+        aarch64) musl_files_entry='"linux-arm64-musl"' ;;
+        *) musl_files_entry= ;;
+    esac
+    if [ -n "${musl_files_entry}" ]; then
+        musl_releases="$(curl -fsSL "${NVM_NODEJS_ORG_MIRROR}/index.json" | grep -F "${musl_files_entry}" || true)"
+        case "${NODE_VERSION}" in
+            lts/\*) musl_releases="$(echo "${musl_releases}" | grep -v '"lts":false' || true)" ;;
+            node) ;;
+            *) musl_releases="$(echo "${musl_releases}" | grep -E "\"version\":\"v${NODE_VERSION#v}[.\"]" || true)" ;;
+        esac
+        musl_version="$(echo "${musl_releases}" | head -n 1 | sed -n 's/.*"version":"\([^"]*\)".*/\1/p')"
+        if [ -n "${musl_version}" ] && [ "${musl_version}" != "${NODE_VERSION}" ]; then
+            echo "Node.js ${NODE_VERSION}: using ${musl_version}, the latest one with a musl build."
+            export NODE_VERSION="${musl_version}"
+        fi
+    fi
+fi
+
 find_version_from_git_tags NVM_VERSION "https://github.com/nvm-sh/nvm" "tags/v" "." "false" "" "${NVM_LAST_KNOWN_VERSION}"
 
 # Install snipppet that we will run as the user
