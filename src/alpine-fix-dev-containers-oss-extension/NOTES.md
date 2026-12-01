@@ -34,8 +34,7 @@ Alpine (the fix) and any other distribution (nothing happens).
 
 ## Limits
 
-- The server is replaced after the extension unpacked it: if the editor starts it in that moment, the first attempt can still
-  fail. Reload the window (or reopen the container) to retry.
+- Until the musl server is installed (a few seconds), `node` is a stub that waits for it, so the first start of the server is slow, not failed. If the download fails the stub gives up after 10 minutes.
 - Only VSCodium servers (`~/.vscodium-server*`) are handled: VS Code has its own Dev Containers extension, which asks for the
   Alpine build itself.
 - Needs access to `github.com` from the container, as the extension does.
@@ -44,4 +43,5 @@ Alpine (the fix) and any other distribution (nothing happens).
 
 | Version | Notes |
 |---------|-------|
+| 1.0.1 | A stub stands for `node` until the musl server is installed, so the first start of the server no longer fails |
 | 1.0.0 | Initial version |
