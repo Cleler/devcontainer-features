@@ -23,6 +23,10 @@ jobs:
           # changing only the documentation doesn't need any test
           predicate-quantifier: every
           filters: |
+            alpine-fix-dev-containers-oss-extension:
+              - './**/alpine-fix-dev-containers-oss-extension/**'
+              - '!**/README.md'
+              - '!**/NOTES.md'
             claude:
               - './**/claude/**'
               - '!**/README.md'

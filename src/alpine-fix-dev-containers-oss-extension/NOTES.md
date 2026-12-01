@@ -1,0 +1,47 @@
+## Requirements
+
+Nothing to add. It is meant for a devcontainer opened in VSCodium with the
+[dev-containers-oss](https://github.com/s-h-a-d-o-w/dev-containers-oss) extension, on an Alpine image. In any other case it
+does nothing, so it is harmless to keep it in a `devcontainer.json` shared with other setups.
+
+## The problem
+
+The extension installs the VSCodium server in the container (`~/.vscodium-server/bin/<commit>`). It asks for the `linux`
+build, whatever the container (the operating system is hard-coded, only the architecture is detected). On Alpine that build
+cannot start: its `node` is linked against glibc, which Alpine (musl) doesn't have, and the shell answers
+`node: not found` (exit code 127). The extensions of the devcontainer then fail to install.
+
+VSCodium publishes an `alpine` build of the server, with a musl `node`. This feature puts it where the extension put the
+glibc one, until the extension itself does it (the fix is meant to be proposed to the extension).
+
+## How it works
+
+- The server is only downloaded when the editor attaches, long after the build: the feature can't fix it at build time.
+  Its `postStartCommand` (`start.sh`) starts, as the remote user, a small background watcher (`fix-server.sh`, one at a time,
+  log in `~/.alpine-fix-dev-containers-oss-extension.log`).
+- The watcher looks every second in `~/.vscodium-server*/bin/*`. When a server's `node` is linked against glibc (the
+  interpreter in its ELF header is `ld-linux`) and its download is over (its size no longer changes), it downloads the musl
+  build of the same version (the `serverDownloadUrlTemplate` of the server's own `product.json`, with `${os}` set to `alpine`)
+  and replaces the directory of the server with it.
+- No compatibility layer (`gcompat`) is installed: the server runs with a real musl `node`. The feature installs `curl`, `tar`,
+  `libstdc++` and `libgcc` (needed by that `node`).
+- On another distribution, `start.sh` exits at once and nothing is installed but the two scripts.
+- `fix-server.sh --once` fixes the servers present now and exits.
+
+## Supported distributions
+
+Alpine (the fix) and any other distribution (nothing happens).
+
+## Limits
+
+- The server is replaced after the extension unpacked it: if the editor starts it in that moment, the first attempt can still
+  fail. Reload the window (or reopen the container) to retry.
+- Only VSCodium servers (`~/.vscodium-server*`) are handled: VS Code has its own Dev Containers extension, which asks for the
+  Alpine build itself.
+- Needs access to `github.com` from the container, as the extension does.
+
+## Changelog
+
+| Version | Notes |
+|---------|-------|
+| 1.0.0 | Initial version |

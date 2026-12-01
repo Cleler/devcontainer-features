@@ -26,6 +26,7 @@ official-versions/.devcontainer/devcontainer.json   # the official versions our 
 | `docker-outside-of-docker` | — | Docker CLI (Buildx, Compose) using the host's Docker socket |
 | `node` | — | Node.js via nvm, yarn, pnpm |
 | `shell-history` | — | Shell history (bash, zsh) kept across rebuilds, one per project (named volume `shell-history-<folder>-<devcontainerId>`) |
+| `alpine-fix-dev-containers-oss-extension` | — | Replaces the glibc VSCodium server of the dev-containers-oss extension with the musl one on Alpine (a background watcher started by `postStartCommand`); does nothing elsewhere |
 | `claude-code` | `node` | Claude Code CLI |
 | `claude` | `claude-code` | Claude Code (CLI + VS Code extension), configuration shared between all devcontainers |
 | `claude-plugin-devcontainer` | `claude` | Claude Code plugin with skills and agents for working in a devcontainer |
