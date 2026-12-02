@@ -95,7 +95,7 @@ Each feature documents its options and its requirements in its own README.
 | [claude](./src/claude) | Claude Code CLI + VS Code extension, configuration shared between all devcontainers | `claude-code` | [README](./src/claude/README.md) |
 | [claude-code](./src/claude-code) | Claude Code CLI | `node` | [README](./src/claude-code/README.md) |
 | [claude-plugin-devcontainer](./src/claude-plugin-devcontainer) | Claude Code plugin with skills and agents for working in a devcontainer | `claude` | [README](./src/claude-plugin-devcontainer/README.md) |
-| [common](./src/common) | Base of a development container: user `vscode` with sudo, git, Oh My Bash!, shell history | `shell-history` | [README](./src/common/README.md) |
+| [common](./src/common) | Base of a development container: user `vscode` with sudo, git, Oh My Bash!, shell history | `shell-history`, `common-utils`, `git` (official) | [README](./src/common/README.md) |
 | [docker-outside-of-docker](./src/docker-outside-of-docker) | Docker CLI (Buildx, Compose) using the host's Docker socket | — | [README](./src/docker-outside-of-docker/README.md) |
 | [node](./src/node) | Node.js via nvm, yarn, pnpm | — | [README](./src/node/README.md) |
 | [shell-history](./src/shell-history) | Shell history (bash, zsh) kept across rebuilds, one per project | — | [README](./src/shell-history/README.md) |
@@ -113,6 +113,8 @@ flowchart BT
         subgraph devcontainers["devcontainers"]
             official-node["node"]
             official-docker["docker-outside-of-docker"]
+            official-common-utils["common-utils"]
+            official-git["git"]
         end
     end
 
@@ -120,6 +122,8 @@ flowchart BT
     docker["docker-outside-of-docker"]
     shell-history["shell-history"]
     common["common"] --> shell-history
+    common --> official-common-utils
+    common --> official-git
     alpine-fix["alpine-fix-dev-containers-oss-extension"]
     claude-code["claude-code"] --> node
     claude["claude"] --> claude-code
