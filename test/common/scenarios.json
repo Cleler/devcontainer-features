@@ -7,7 +7,7 @@
             }
         }
     },
-    "no_oh_my_bash": {
+    "disabled": {
         "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
         "features": {
             "common": {
@@ -15,7 +15,7 @@
             }
         }
     },
-    "no_oh_my_bash_config": {
+    "config_off": {
         "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
         "features": {
             "common": {

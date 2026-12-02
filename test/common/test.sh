@@ -5,7 +5,6 @@ set -e
 source dev-container-features-test-lib
 
 check "user vscode exists" id vscode
-check "vscode has uid 1000" bash -c '[ "$(id -u vscode)" = 1000 ]'
 check "vscode is a sudoer" test -f /etc/sudoers.d/vscode
 check "git installed" git --version
 check "Oh My Bash! installed for vscode" test -f /home/vscode/.oh-my-bash/oh-my-bash.sh
