@@ -54,8 +54,8 @@ Colours of the blocks (stroke / fill, same colours for the frame of the group):
 | helpers4 | `#c2255c` | `#fcc2d7` |
 | Cleler | `#2f9e44` | `#b2f2bb` |
 
-A legend (arrows and colours) sits in the free area at the bottom right of the green frame: keep it up to date and as small
-as its text allows.
+A legend (arrows and colours) sits in the free area at the bottom right of the green frame, with the **same text size as the
+blocks (18)**: keep it up to date, and as small as that allows.
 
 ## Rules of the layout
 
@@ -63,6 +63,10 @@ as its text allows.
    wide or less (the text is then shown at about 13). To get there: cut a long name on two or three lines (at a `-`),
    share columns, and prefer a new row to a new column. Check it by rendering the drawing at 850 wide
    (`--scale 0.7`) and reading it.
+0b. **Keep a minimum padding everywhere**, so that nothing touches anything else: at least **24** between two blocks and between
+   two frames (the frame of `anthropics` and the one of `devcontainers` are 24 apart, not edge to edge), at least 24 between a
+   frame and the frame that contains it, and at least 16 between a block and the frame it is in. This applies to the blocks
+   of the Cleler frame and to the official ones alike.
 1. **Blocks are aligned on rows.** In the Cleler frame, row 1 holds what the others depend on, row 2 what depends on row 1, and so
    on: *what is depended on is above, what depends is below*. A feature with no link (`alpine-fix-...`) takes the first
    free place of a row. Blocks are 54 high, as wide as their name needs (about 10 per character plus 40), their text is 18; a name longer than about
