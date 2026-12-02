@@ -116,53 +116,15 @@ Each feature documents its options and its requirements in its own README.
 
 ## Dependency Graph
 
-A solid arrow means "depends on": the feature at the end of the arrow is installed along with the other one. A thick arrow means "installs after" (`installsAfter`: only an order, nothing is installed). A dashed arrow means "adapted from": the feature is a copy of the official one, kept up to date with it (see "Official versions" in [AGENTS.md](./AGENTS.md)).
+![Dependency graph of the features](./utils/internal-dependencies/graph/DEPENDENCY-GRAPH.svg)
 
-```mermaid
-flowchart BT
-    subgraph official["Official versions"]
-        subgraph anthropics["anthropics"]
-            official-claude-code["claude-code"]
-        end
-        subgraph devcontainers["devcontainers"]
-            official-node["node"]
-            official-docker["docker-outside-of-docker"]
-            official-common-utils["common-utils"]
-            official-git["git"]
-            official-github-cli["github-cli"]
-        end
-        subgraph helpers4["helpers4"]
-            official-github-dev["github-dev"]
-        end
-    end
+The links between features are of three kinds, all declared in the `devcontainer-feature.json` of the feature (or, for the last one, in `utils/official-versions`):
 
-    node["node"]
-    docker["docker-outside-of-docker"]
-    github-cli["github-cli"]
-    github-dev["github-dev"] --> github-cli
-    shell-history["shell-history"]
-    common["common"] --> shell-history
-    common --> official-common-utils
-    common --> official-git
-    alpine-fix["alpine-fix-dev-containers-oss-extension"]
-    claude-code["claude-code"] --> node
-    claude["claude"] --> claude-code
-    claude-plugin-devcontainer["claude-plugin-devcontainer"] --> claude
+- **`dependsOn`**: the feature needs another one, which is installed automatically, and before it (`github-dev` needs `github-cli`; the chain `claude-plugin-devcontainer` → `claude` → `claude-code` → `node`; `common` bundles `shell-history` with the official `common-utils` and `git`). A dependency is resolved from the published registry, so it has to be released before what depends on it.
+- **`installsAfter`**: only an order, nothing is installed. It applies only if both features are in the same devcontainer: the feature is then installed after the other one. It is how our features that need the user `vscode` or git (`node`, `docker-outside-of-docker`, `github-cli`, `github-dev`, `shell-history`) are placed after the official `common-utils` and `git`, whether they come from `common` or are added on their own.
+- **Adapted from**: the feature is a copy of an official one with our changes (Alpine support, a `dependsOn`...), kept up to date with it by Dependabot and the `sync-official-versions` workflow (see "Official versions" in [AGENTS.md](./AGENTS.md)).
 
-    node ==> official-common-utils
-    docker ==> official-common-utils
-    shell-history ==> official-common-utils
-    github-cli ==> official-common-utils
-    github-cli ==> official-git
-    github-dev ==> official-common-utils
-    github-dev ==> official-git
-
-    node -.-> official-node
-    docker -.-> official-docker
-    github-cli -.-> official-github-cli
-    github-dev -.-> official-github-dev
-    claude-code -.-> official-claude-code
-```
+The graph is an Excalidraw drawing, and the image above is rendered from it: see [utils/internal-dependencies/graph](./utils/internal-dependencies/graph).
 
 ## Development
 
