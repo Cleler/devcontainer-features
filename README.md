@@ -116,7 +116,9 @@ Each feature documents its options and its requirements in its own README.
 
 ## Dependency Graph
 
-![Dependency graph of the features](./utils/internal-dependencies/graph/DEPENDENCY-GRAPH.svg)
+[![Dependency graph of the features](./utils/internal-dependencies/graph/DEPENDENCY-GRAPH.svg)](./utils/internal-dependencies/graph/DEPENDENCY-GRAPH.svg)
+
+*Click the image to see it at full size.*
 
 The links between features are of three kinds, all declared in the `devcontainer-feature.json` of the feature (or, for the last one, in `utils/official-versions`):
 
