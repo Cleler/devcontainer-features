@@ -60,6 +60,12 @@ The Docker CLI, using the host's Docker socket.
 
 [📖 Documentation](./src/docker-outside-of-docker/README.md)
 
+### github-cli
+
+The GitHub CLI (`gh`), with its extensions.
+
+[📖 Documentation](./src/github-cli/README.md)
+
 ### node
 
 Node.js (via nvm), yarn and pnpm.
@@ -97,6 +103,7 @@ Each feature documents its options and its requirements in its own README.
 | [claude-plugin-devcontainer](./src/claude-plugin-devcontainer) | Claude Code plugin with skills and agents for working in a devcontainer | `claude` | [README](./src/claude-plugin-devcontainer/README.md) |
 | [common](./src/common) | Base of a development container: user `vscode` with sudo, git, Oh My Bash!, shell history | `shell-history`, `common-utils` (official), `git` (official) | [README](./src/common/README.md) |
 | [docker-outside-of-docker](./src/docker-outside-of-docker) | Docker CLI (Buildx, Compose) using the host's Docker socket | — | [README](./src/docker-outside-of-docker/README.md) |
+| [github-cli](./src/github-cli) | GitHub CLI (`gh`) and its extensions | — | [README](./src/github-cli/README.md) |
 | [node](./src/node) | Node.js via nvm, yarn, pnpm | — | [README](./src/node/README.md) |
 | [shell-history](./src/shell-history) | Shell history (bash, zsh) kept across rebuilds, one per project | — | [README](./src/shell-history/README.md) |
 
@@ -115,11 +122,13 @@ flowchart BT
             official-docker["docker-outside-of-docker"]
             official-common-utils["common-utils"]
             official-git["git"]
+            official-github-cli["github-cli"]
         end
     end
 
     node["node"]
     docker["docker-outside-of-docker"]
+    github-cli["github-cli"]
     shell-history["shell-history"]
     common["common"] --> shell-history
     common --> official-common-utils
@@ -131,6 +140,7 @@ flowchart BT
 
     node -.-> official-node
     docker -.-> official-docker
+    github-cli -.-> official-github-cli
     claude-code -.-> official-claude-code
 ```
 

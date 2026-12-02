@@ -25,6 +25,7 @@ official-versions/.devcontainer/devcontainer.json   # the official versions our 
 | ------- | ---------- | ----------- |
 | `common` | `shell-history`, `common-utils` (official), `git` (official) | Base of a development container: user `vscode` with sudo (`common-utils`), git, Oh My Bash!, shell history |
 | `docker-outside-of-docker` | — | Docker CLI (Buildx, Compose) using the host's Docker socket |
+| `github-cli` | — | GitHub CLI (`gh`) and its extensions |
 | `node` | — | Node.js via nvm, yarn, pnpm |
 | `shell-history` | — | Shell history (bash, zsh) kept across rebuilds, one per project (named volume `shell-history-<folder>-<devcontainerId>`) |
 | `alpine-fix-dev-containers-oss-extension` | — | Replaces the glibc VSCodium server of the dev-containers-oss extension with the musl one on Alpine (a background watcher started by `postStartCommand`); does nothing elsewhere |
@@ -59,7 +60,7 @@ of it but you need a change, it is an OFFICIAL MODIFIED feature.
 ### 2. OFFICIAL MODIFIED
 
 The feature already exists officially, but you need a change (Alpine support, a `dependsOn`...): you take **exactly the
-official version** and make the necessary modifications on top (`node`, `docker-outside-of-docker`, `claude-code`).
+official version** and make the necessary modifications on top (`node`, `docker-outside-of-docker`, `github-cli`, `claude-code`).
 
 1. Copy `src/<id>` and `test/<id>` from the official repository at the tag of its **latest** version
    (`feature_<id>_<version>`), unchanged, with all its official tests and scenarios.
@@ -130,7 +131,7 @@ version: they are invisible to a consumer of the feature.
 
 ## Official versions
 
-The OFFICIAL MODIFIED features (`node`, `claude-code`, `docker-outside-of-docker`) are based on the official versions listed in
+The OFFICIAL MODIFIED features (`node`, `claude-code`, `docker-outside-of-docker`, `github-cli`) are based on the official versions listed in
 `official-versions/.devcontainer/devcontainer.json` (a `devcontainer.json` that only lists them, with exact versions).
 **Dependabot** (`.github/dependabot.yml`, ecosystem `devcontainers`) watches those versions: when a new one is published it
 opens a PR that changes the version in that file. The [sync-official-versions](.github/workflows/sync-official-versions.yaml)
