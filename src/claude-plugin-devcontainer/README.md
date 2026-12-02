@@ -21,6 +21,10 @@ A Claude Code plugin ('devcontainer') with the skills and agents for working in 
 
 ## Requirements
 
+> [!WARNING]
+> This feature depends on [`claude`](../claude), which expects a **non-root user named `vscode`, with `sudo`**. The Dev Containers
+> base images (`mcr.microsoft.com/devcontainers/base:*`) have it, and so does the [`common`](../common) feature of this repository, which creates it.
+
 This feature only provides configuration for Claude Code: it depends on the
 [`claude`](../claude) feature, which provides Claude Code in the container.
 
