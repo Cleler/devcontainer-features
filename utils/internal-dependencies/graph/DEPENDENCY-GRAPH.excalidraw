@@ -6,9 +6,9 @@
     {
       "id": "o-claude-code",
       "type": "rectangle",
-      "x": 103.0,
+      "x": 113.0,
       "y": 96,
-      "width": 130,
+      "width": 150,
       "height": 48,
       "angle": 0,
       "strokeColor": "#e8590c",
@@ -44,10 +44,10 @@
     {
       "id": "o-claude-code-t",
       "type": "text",
-      "x": 118.5,
-      "y": 110.0,
-      "width": 99,
-      "height": 20,
+      "x": 134.0,
+      "y": 108.75,
+      "width": 108,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -69,7 +69,7 @@
       "locked": false,
       "text": "claude-code",
       "originalText": "claude-code",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -80,7 +80,7 @@
     {
       "id": "o-node",
       "type": "rectangle",
-      "x": 283.0,
+      "x": 243.0,
       "y": 212,
       "width": 110,
       "height": 48,
@@ -118,10 +118,10 @@
     {
       "id": "o-node-t",
       "type": "text",
-      "x": 320.0,
-      "y": 226.0,
-      "width": 36,
-      "height": 20,
+      "x": 278.5,
+      "y": 224.75,
+      "width": 39,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -143,7 +143,7 @@
       "locked": false,
       "text": "node",
       "originalText": "node",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -154,9 +154,9 @@
     {
       "id": "o-docker",
       "type": "rectangle",
-      "x": 503.0,
+      "x": 394.0,
       "y": 212,
-      "width": 210,
+      "width": 278,
       "height": 48,
       "angle": 0,
       "strokeColor": "#1971c2",
@@ -192,10 +192,10 @@
     {
       "id": "o-docker-t",
       "type": "text",
-      "x": 500.0,
-      "y": 226.0,
-      "width": 216,
-      "height": 20,
+      "x": 414.5,
+      "y": 224.75,
+      "width": 237,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -217,7 +217,7 @@
       "locked": false,
       "text": "docker-outside-of-docker",
       "originalText": "docker-outside-of-docker",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -228,9 +228,9 @@
     {
       "id": "o-cu",
       "type": "rectangle",
-      "x": 770.0,
+      "x": 690.0,
       "y": 212,
-      "width": 200,
+      "width": 160,
       "height": 48,
       "angle": 0,
       "strokeColor": "#1971c2",
@@ -286,10 +286,10 @@
     {
       "id": "o-cu-t",
       "type": "text",
-      "x": 816.0,
-      "y": 226.0,
-      "width": 108,
-      "height": 20,
+      "x": 711.0,
+      "y": 224.75,
+      "width": 118,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -311,7 +311,7 @@
       "locked": false,
       "text": "common-utils",
       "originalText": "common-utils",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -322,9 +322,9 @@
     {
       "id": "o-git",
       "type": "rectangle",
-      "x": 1020.0,
+      "x": 870.0,
       "y": 212,
-      "width": 110,
+      "width": 100,
       "height": 48,
       "angle": 0,
       "strokeColor": "#1971c2",
@@ -368,10 +368,10 @@
     {
       "id": "o-git-t",
       "type": "text",
-      "x": 1061.5,
-      "y": 226.0,
-      "width": 27,
-      "height": 20,
+      "x": 905.5,
+      "y": 224.75,
+      "width": 29,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -393,7 +393,7 @@
       "locked": false,
       "text": "git",
       "originalText": "git",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -404,9 +404,9 @@
     {
       "id": "o-ghcli",
       "type": "rectangle",
-      "x": 1179.0,
+      "x": 1017.5,
       "y": 212,
-      "width": 150,
+      "width": 139,
       "height": 48,
       "angle": 0,
       "strokeColor": "#1971c2",
@@ -442,10 +442,10 @@
     {
       "id": "o-ghcli-t",
       "type": "text",
-      "x": 1209.0,
-      "y": 226.0,
-      "width": 90,
-      "height": 20,
+      "x": 1037.5,
+      "y": 224.75,
+      "width": 99,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -467,7 +467,7 @@
       "locked": false,
       "text": "github-cli",
       "originalText": "github-cli",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -478,9 +478,9 @@
     {
       "id": "o-ghdev",
       "type": "rectangle",
-      "x": 1421.0,
+      "x": 1186.5,
       "y": 96,
-      "width": 150,
+      "width": 139,
       "height": 48,
       "angle": 0,
       "strokeColor": "#c2255c",
@@ -516,10 +516,10 @@
     {
       "id": "o-ghdev-t",
       "type": "text",
-      "x": 1451.0,
-      "y": 110.0,
-      "width": 90,
-      "height": 20,
+      "x": 1206.5,
+      "y": 108.75,
+      "width": 99,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -541,7 +541,7 @@
       "locked": false,
       "text": "github-dev",
       "originalText": "github-dev",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -554,7 +554,7 @@
       "type": "rectangle",
       "x": 20,
       "y": 24,
-      "width": 1600,
+      "width": 1340,
       "height": 280,
       "angle": 0,
       "strokeColor": "#868e96",
@@ -619,7 +619,7 @@
       "type": "rectangle",
       "x": 30,
       "y": 62,
-      "width": 410,
+      "width": 470,
       "height": 108,
       "angle": 0,
       "strokeColor": "#e8590c",
@@ -648,8 +648,8 @@
       "type": "text",
       "x": 44,
       "y": 66,
-      "width": 378,
-      "height": 20,
+      "width": 430,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#c2410c",
       "backgroundColor": "transparent",
@@ -671,7 +671,7 @@
       "locked": false,
       "text": "github.com/anthropics/devcontainer-features",
       "originalText": "github.com/anthropics/devcontainer-features",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
@@ -682,9 +682,9 @@
     {
       "id": "f-h4",
       "type": "rectangle",
-      "x": 1277.0,
+      "x": 991.5,
       "y": 62,
-      "width": 310,
+      "width": 350,
       "height": 108,
       "angle": 0,
       "strokeColor": "#c2255c",
@@ -711,10 +711,10 @@
     {
       "id": "f-h4-t",
       "type": "text",
-      "x": 1291.0,
+      "x": 1005.5,
       "y": 66,
-      "width": 281,
-      "height": 20,
+      "width": 320,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#a61e4d",
       "backgroundColor": "transparent",
@@ -736,7 +736,7 @@
       "locked": false,
       "text": "github.com/helpers4/devcontainer",
       "originalText": "github.com/helpers4/devcontainer",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
@@ -747,9 +747,9 @@
     {
       "id": "f-dc",
       "type": "rectangle",
-      "x": 267.0,
+      "x": 227.0,
       "y": 178,
-      "width": 1078.0,
+      "width": 945.5,
       "height": 108,
       "angle": 0,
       "strokeColor": "#1971c2",
@@ -776,10 +776,10 @@
     {
       "id": "f-dc-t",
       "type": "text",
-      "x": 281.0,
+      "x": 241.0,
       "y": 182,
-      "width": 290,
-      "height": 20,
+      "width": 330,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#1864ab",
       "backgroundColor": "transparent",
@@ -801,7 +801,7 @@
       "locked": false,
       "text": "github.com/devcontainers/features",
       "originalText": "github.com/devcontainers/features",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
@@ -814,7 +814,7 @@
       "type": "rectangle",
       "x": 20,
       "y": 420,
-      "width": 1600,
+      "width": 1340,
       "height": 540,
       "angle": 0,
       "strokeColor": "#2f9e44",
@@ -843,8 +843,8 @@
       "type": "text",
       "x": 34,
       "y": 930,
-      "width": 343,
-      "height": 20,
+      "width": 390,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#2b8a3e",
       "backgroundColor": "transparent",
@@ -866,7 +866,7 @@
       "locked": false,
       "text": "github.com/Cleler/devcontainer-features",
       "originalText": "github.com/Cleler/devcontainer-features",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
@@ -877,9 +877,9 @@
     {
       "id": "node",
       "type": "rectangle",
-      "x": 230.0,
+      "x": 255.0,
       "y": 520,
-      "width": 240,
+      "width": 110,
       "height": 48,
       "angle": 0,
       "strokeColor": "#2f9e44",
@@ -923,10 +923,10 @@
     {
       "id": "node-t",
       "type": "text",
-      "x": 332.0,
-      "y": 534.0,
-      "width": 36,
-      "height": 20,
+      "x": 290.5,
+      "y": 532.75,
+      "width": 39,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -948,7 +948,7 @@
       "locked": false,
       "text": "node",
       "originalText": "node",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -959,9 +959,9 @@
     {
       "id": "docker",
       "type": "rectangle",
-      "x": 500.0,
+      "x": 406.0,
       "y": 520,
-      "width": 240,
+      "width": 278,
       "height": 48,
       "angle": 0,
       "strokeColor": "#2f9e44",
@@ -1001,10 +1001,10 @@
     {
       "id": "docker-t",
       "type": "text",
-      "x": 512.0,
-      "y": 534.0,
-      "width": 216,
-      "height": 20,
+      "x": 426.5,
+      "y": 532.75,
+      "width": 237,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1026,7 +1026,7 @@
       "locked": false,
       "text": "docker-outside-of-docker",
       "originalText": "docker-outside-of-docker",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -1037,9 +1037,9 @@
     {
       "id": "sh",
       "type": "rectangle",
-      "x": 770.0,
+      "x": 724.5,
       "y": 520,
-      "width": 240,
+      "width": 169,
       "height": 48,
       "angle": 0,
       "strokeColor": "#2f9e44",
@@ -1079,10 +1079,10 @@
     {
       "id": "sh-t",
       "type": "text",
-      "x": 831.5,
-      "y": 534.0,
-      "width": 117,
-      "height": 20,
+      "x": 745.0,
+      "y": 532.75,
+      "width": 128,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1104,7 +1104,7 @@
       "locked": false,
       "text": "shell-history",
       "originalText": "shell-history",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -1115,9 +1115,9 @@
     {
       "id": "ghcli",
       "type": "rectangle",
-      "x": 1110.0,
+      "x": 993.5,
       "y": 520,
-      "width": 240,
+      "width": 139,
       "height": 48,
       "angle": 0,
       "strokeColor": "#2f9e44",
@@ -1165,10 +1165,10 @@
     {
       "id": "ghcli-t",
       "type": "text",
-      "x": 1185.0,
-      "y": 534.0,
-      "width": 90,
-      "height": 20,
+      "x": 1013.5,
+      "y": 532.75,
+      "width": 99,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1190,7 +1190,7 @@
       "locked": false,
       "text": "github-cli",
       "originalText": "github-cli",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -1201,9 +1201,9 @@
     {
       "id": "claude-code",
       "type": "rectangle",
-      "x": 60.0,
+      "x": 125.0,
       "y": 630,
-      "width": 240,
+      "width": 150,
       "height": 48,
       "angle": 0,
       "strokeColor": "#2f9e44",
@@ -1247,10 +1247,10 @@
     {
       "id": "claude-code-t",
       "type": "text",
-      "x": 130.5,
-      "y": 644.0,
-      "width": 99,
-      "height": 20,
+      "x": 146.0,
+      "y": 642.75,
+      "width": 108,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1272,7 +1272,7 @@
       "locked": false,
       "text": "claude-code",
       "originalText": "claude-code",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -1283,9 +1283,9 @@
     {
       "id": "alpine",
       "type": "rectangle",
-      "x": 500.0,
+      "x": 396.5,
       "y": 630,
-      "width": 240,
+      "width": 297,
       "height": 48,
       "angle": 0,
       "strokeColor": "#2f9e44",
@@ -1317,10 +1317,10 @@
     {
       "id": "alpine-t",
       "type": "text",
-      "x": 503.0,
-      "y": 634.0,
-      "width": 234,
-      "height": 40,
+      "x": 416.5,
+      "y": 631.5,
+      "width": 257,
+      "height": 44,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1342,7 +1342,7 @@
       "locked": false,
       "text": "alpine-fix-dev-containers-\noss-extension",
       "originalText": "alpine-fix-dev-containers-\noss-extension",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -1353,9 +1353,9 @@
     {
       "id": "common",
       "type": "rectangle",
-      "x": 940.0,
+      "x": 888.0,
       "y": 630,
-      "width": 240,
+      "width": 110,
       "height": 48,
       "angle": 0,
       "strokeColor": "#2f9e44",
@@ -1399,10 +1399,10 @@
     {
       "id": "common-t",
       "type": "text",
-      "x": 1033.0,
-      "y": 644.0,
-      "width": 54,
-      "height": 20,
+      "x": 913.5,
+      "y": 642.75,
+      "width": 59,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1424,7 +1424,7 @@
       "locked": false,
       "text": "common",
       "originalText": "common",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -1435,9 +1435,9 @@
     {
       "id": "ghdev",
       "type": "rectangle",
-      "x": 1340.0,
+      "x": 1150.5,
       "y": 630,
-      "width": 240,
+      "width": 139,
       "height": 48,
       "angle": 0,
       "strokeColor": "#2f9e44",
@@ -1485,10 +1485,10 @@
     {
       "id": "ghdev-t",
       "type": "text",
-      "x": 1415.0,
-      "y": 644.0,
-      "width": 90,
-      "height": 20,
+      "x": 1170.5,
+      "y": 642.75,
+      "width": 99,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1510,7 +1510,7 @@
       "locked": false,
       "text": "github-dev",
       "originalText": "github-dev",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -1521,9 +1521,9 @@
     {
       "id": "claude",
       "type": "rectangle",
-      "x": 60.0,
+      "x": 145.0,
       "y": 740,
-      "width": 240,
+      "width": 110,
       "height": 48,
       "angle": 0,
       "strokeColor": "#2f9e44",
@@ -1563,10 +1563,10 @@
     {
       "id": "claude-t",
       "type": "text",
-      "x": 153.0,
-      "y": 754.0,
-      "width": 54,
-      "height": 20,
+      "x": 170.5,
+      "y": 752.75,
+      "width": 59,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1588,7 +1588,7 @@
       "locked": false,
       "text": "claude",
       "originalText": "claude",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -1599,9 +1599,9 @@
     {
       "id": "plugin",
       "type": "rectangle",
-      "x": 50.0,
+      "x": 51.5,
       "y": 850,
-      "width": 260,
+      "width": 297,
       "height": 48,
       "angle": 0,
       "strokeColor": "#2f9e44",
@@ -1637,10 +1637,10 @@
     {
       "id": "plugin-t",
       "type": "text",
-      "x": 63.0,
-      "y": 864.0,
-      "width": 234,
-      "height": 20,
+      "x": 71.5,
+      "y": 862.75,
+      "width": 257,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1662,7 +1662,7 @@
       "locked": false,
       "text": "claude-plugin-devcontainer",
       "originalText": "claude-plugin-devcontainer",
-      "fontSize": 16,
+      "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -1673,9 +1673,9 @@
     {
       "id": "a1",
       "type": "arrow",
-      "x": 192.0,
+      "x": 212.0,
       "y": 630,
-      "width": 158.0,
+      "width": 98.0,
       "height": 62,
       "angle": 0,
       "strokeColor": "#e03131",
@@ -1712,15 +1712,15 @@
           -31.0
         ],
         [
-          142.5,
+          82.5,
           -31.0
         ],
         [
-          158.0,
+          98.0,
           -46.5
         ],
         [
-          158.0,
+          98.0,
           -62
         ]
       ],
@@ -1742,7 +1742,7 @@
     {
       "id": "a2",
       "type": "arrow",
-      "x": 180.0,
+      "x": 200.0,
       "y": 740,
       "width": 0.0,
       "height": 62,
@@ -1795,7 +1795,7 @@
     {
       "id": "a3",
       "type": "arrow",
-      "x": 180.0,
+      "x": 200.0,
       "y": 850,
       "width": 0.0,
       "height": 62,
@@ -1848,9 +1848,9 @@
     {
       "id": "a4",
       "type": "arrow",
-      "x": 1036.0,
+      "x": 919.0,
       "y": 630,
-      "width": 146.0,
+      "width": 110.0,
       "height": 62,
       "angle": 0,
       "strokeColor": "#e03131",
@@ -1887,15 +1887,15 @@
           -31.0
         ],
         [
-          -130.5,
+          -94.5,
           -31.0
         ],
         [
-          -146.0,
+          -110.0,
           -46.5
         ],
         [
-          -146.0,
+          -110.0,
           -62
         ]
       ],
@@ -1917,9 +1917,9 @@
     {
       "id": "a5",
       "type": "arrow",
-      "x": 1424.0,
+      "x": 1184.0,
       "y": 630,
-      "width": 194.0,
+      "width": 121.0,
       "height": 62,
       "angle": 0,
       "strokeColor": "#e03131",
@@ -1956,15 +1956,15 @@
           -31.0
         ],
         [
-          -178.5,
+          -105.5,
           -31.0
         ],
         [
-          -194.0,
+          -121.0,
           -46.5
         ],
         [
-          -194.0,
+          -121.0,
           -62
         ]
       ],
@@ -1986,9 +1986,9 @@
     {
       "id": "a6",
       "type": "arrow",
-      "x": 1060.0,
+      "x": 943.0,
       "y": 630,
-      "width": 178.0,
+      "width": 161.0,
       "height": 370,
       "angle": 0,
       "strokeColor": "#e03131",
@@ -2025,15 +2025,15 @@
           -187.0
         ],
         [
-          -162.0,
+          -145.0,
           -187.0
         ],
         [
-          -178.0,
+          -161.0,
           -203.0
         ],
         [
-          -178.0,
+          -161.0,
           -370
         ]
       ],
@@ -2055,9 +2055,9 @@
     {
       "id": "a7",
       "type": "arrow",
-      "x": 1084.0,
+      "x": 967.0,
       "y": 630,
-      "width": 33.0,
+      "width": 71.0,
       "height": 370,
       "angle": 0,
       "strokeColor": "#e03131",
@@ -2094,15 +2094,15 @@
           -205.0
         ],
         [
-          -17.0,
+          -55.0,
           -205.0
         ],
         [
-          -33.0,
+          -71.0,
           -221.0
         ],
         [
-          -33.0,
+          -71.0,
           -370
         ]
       ],
@@ -2124,7 +2124,7 @@
     {
       "id": "a8",
       "type": "arrow",
-      "x": 168.0,
+      "x": 188.0,
       "y": 630,
       "width": 0.0,
       "height": 486,
@@ -2177,7 +2177,7 @@
     {
       "id": "a9",
       "type": "arrow",
-      "x": 338.0,
+      "x": 298.0,
       "y": 520,
       "width": 0.0,
       "height": 260,
@@ -2230,7 +2230,7 @@
     {
       "id": "a10",
       "type": "arrow",
-      "x": 608.0,
+      "x": 533.0,
       "y": 520,
       "width": 0.0,
       "height": 260,
@@ -2283,7 +2283,7 @@
     {
       "id": "a11",
       "type": "arrow",
-      "x": 1254.0,
+      "x": 1087.0,
       "y": 520,
       "width": 0.0,
       "height": 260,
@@ -2336,7 +2336,7 @@
     {
       "id": "a12",
       "type": "arrow",
-      "x": 1496.0,
+      "x": 1256.0,
       "y": 630,
       "width": 0.0,
       "height": 486,
@@ -2389,9 +2389,9 @@
     {
       "id": "a13",
       "type": "arrow",
-      "x": 362.0,
+      "x": 322.0,
       "y": 520,
-      "width": 448.0,
+      "width": 388.0,
       "height": 260,
       "angle": 0,
       "strokeColor": "#7048e8",
@@ -2428,15 +2428,15 @@
           -167.0
         ],
         [
-          432.0,
+          372.0,
           -167.0
         ],
         [
-          448.0,
+          388.0,
           -183.0
         ],
         [
-          448.0,
+          388.0,
           -260
         ]
       ],
@@ -2458,9 +2458,9 @@
     {
       "id": "a14",
       "type": "arrow",
-      "x": 632.0,
+      "x": 557.0,
       "y": 520,
-      "width": 202.0,
+      "width": 177.0,
       "height": 260,
       "angle": 0,
       "strokeColor": "#7048e8",
@@ -2497,15 +2497,15 @@
           -59.0
         ],
         [
-          186.0,
+          161.0,
           -59.0
         ],
         [
-          202.0,
+          177.0,
           -75.0
         ],
         [
-          202.0,
+          177.0,
           -260
         ]
       ],
@@ -2527,9 +2527,9 @@
     {
       "id": "a15",
       "type": "arrow",
-      "x": 890.0,
+      "x": 809.0,
       "y": 520,
-      "width": 32.0,
+      "width": 51.0,
       "height": 260,
       "angle": 0,
       "strokeColor": "#7048e8",
@@ -2566,15 +2566,15 @@
           -41.0
         ],
         [
-          -16.0,
+          -35.0,
           -41.0
         ],
         [
-          -32.0,
+          -51.0,
           -57.0
         ],
         [
-          -32.0,
+          -51.0,
           -260
         ]
       ],
@@ -2596,9 +2596,9 @@
     {
       "id": "a16",
       "type": "arrow",
-      "x": 1206.0,
+      "x": 1039.0,
       "y": 520,
-      "width": 300.0,
+      "width": 233.0,
       "height": 260,
       "angle": 0,
       "strokeColor": "#7048e8",
@@ -2635,15 +2635,15 @@
           -113.0
         ],
         [
-          -284.0,
+          -217.0,
           -113.0
         ],
         [
-          -300.0,
+          -233.0,
           -129.0
         ],
         [
-          -300.0,
+          -233.0,
           -260
         ]
       ],
@@ -2665,9 +2665,9 @@
     {
       "id": "a17",
       "type": "arrow",
-      "x": 1448.0,
+      "x": 1208.0,
       "y": 630,
-      "width": 518.0,
+      "width": 378.0,
       "height": 370,
       "angle": 0,
       "strokeColor": "#7048e8",
@@ -2704,15 +2704,15 @@
           -241.0
         ],
         [
-          -502.0,
+          -362.0,
           -241.0
         ],
         [
-          -518.0,
+          -378.0,
           -257.0
         ],
         [
-          -518.0,
+          -378.0,
           -370
         ]
       ],
@@ -2734,9 +2734,9 @@
     {
       "id": "a18",
       "type": "arrow",
-      "x": 1230.0,
+      "x": 1063.0,
       "y": 520,
-      "width": 155.0,
+      "width": 143.0,
       "height": 260,
       "angle": 0,
       "strokeColor": "#7048e8",
@@ -2773,15 +2773,15 @@
           -149.0
         ],
         [
-          -139.0,
+          -127.0,
           -149.0
         ],
         [
-          -155.0,
+          -143.0,
           -165.0
         ],
         [
-          -155.0,
+          -143.0,
           -260
         ]
       ],
@@ -2803,9 +2803,9 @@
     {
       "id": "a19",
       "type": "arrow",
-      "x": 1472.0,
+      "x": 1232.0,
       "y": 630,
-      "width": 373.0,
+      "width": 288.0,
       "height": 370,
       "angle": 0,
       "strokeColor": "#7048e8",
@@ -2842,15 +2842,15 @@
           -295.0
         ],
         [
-          -357.0,
+          -272.0,
           -295.0
         ],
         [
-          -373.0,
+          -288.0,
           -311.0
         ],
         [
-          -373.0,
+          -288.0,
           -370
         ]
       ],
@@ -2872,7 +2872,7 @@
     {
       "id": "f-leg",
       "type": "rectangle",
-      "x": 600,
+      "x": 420,
       "y": 740,
       "width": 760,
       "height": 178,
@@ -2901,7 +2901,7 @@
     {
       "id": "f-leg-t",
       "type": "text",
-      "x": 614,
+      "x": 434,
       "y": 748,
       "width": 60,
       "height": 22,
@@ -2937,7 +2937,7 @@
     {
       "id": "l0",
       "type": "arrow",
-      "x": 624,
+      "x": 444,
       "y": 796,
       "width": 80,
       "height": 0,
@@ -2982,7 +2982,7 @@
     {
       "id": "l0-t",
       "type": "text",
-      "x": 720,
+      "x": 540,
       "y": 786,
       "width": 483,
       "height": 20,
@@ -3018,7 +3018,7 @@
     {
       "id": "l1",
       "type": "arrow",
-      "x": 624,
+      "x": 444,
       "y": 824,
       "width": 80,
       "height": 0,
@@ -3063,7 +3063,7 @@
     {
       "id": "l1-t",
       "type": "text",
-      "x": 720,
+      "x": 540,
       "y": 814,
       "width": 636,
       "height": 20,
@@ -3099,7 +3099,7 @@
     {
       "id": "l2",
       "type": "arrow",
-      "x": 624,
+      "x": 444,
       "y": 852,
       "width": 80,
       "height": 0,
@@ -3144,7 +3144,7 @@
     {
       "id": "l2-t",
       "type": "text",
-      "x": 720,
+      "x": 540,
       "y": 842,
       "width": 698,
       "height": 20,
@@ -3180,7 +3180,7 @@
     {
       "id": "lk0",
       "type": "rectangle",
-      "x": 624,
+      "x": 444,
       "y": 882,
       "width": 22,
       "height": 22,
@@ -3209,7 +3209,7 @@
     {
       "id": "lk0-t",
       "type": "text",
-      "x": 654,
+      "x": 474,
       "y": 884,
       "width": 90,
       "height": 18,
@@ -3245,7 +3245,7 @@
     {
       "id": "lk1",
       "type": "rectangle",
-      "x": 794,
+      "x": 614,
       "y": 882,
       "width": 22,
       "height": 22,
@@ -3274,7 +3274,7 @@
     {
       "id": "lk1-t",
       "type": "text",
-      "x": 824,
+      "x": 644,
       "y": 884,
       "width": 117,
       "height": 18,
@@ -3310,7 +3310,7 @@
     {
       "id": "lk2",
       "type": "rectangle",
-      "x": 964,
+      "x": 784,
       "y": 882,
       "width": 22,
       "height": 22,
@@ -3339,7 +3339,7 @@
     {
       "id": "lk2-t",
       "type": "text",
-      "x": 994,
+      "x": 814,
       "y": 884,
       "width": 72,
       "height": 18,
@@ -3375,7 +3375,7 @@
     {
       "id": "lk3",
       "type": "rectangle",
-      "x": 1134,
+      "x": 954,
       "y": 882,
       "width": 22,
       "height": 22,
@@ -3404,7 +3404,7 @@
     {
       "id": "lk3-t",
       "type": "text",
-      "x": 1164,
+      "x": 984,
       "y": 884,
       "width": 54,
       "height": 18,

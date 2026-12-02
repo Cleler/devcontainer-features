@@ -59,10 +59,13 @@ as its text allows.
 
 ## Rules of the layout
 
+0. **It must stay readable in the root `README.md`**, where the image is shown about 850 wide: keep the drawing under about 1400
+   wide (so the text is shown at 11 or more). Fit the blocks to their names, share columns, and prefer a new row to a new column.
+
 1. **Blocks are aligned on rows.** In the Cleler frame, row 1 holds what the others depend on, row 2 what depends on row 1, and so
    on: *what is depended on is above, what depends is below*. A feature with no link (`alpine-fix-...`) takes the first
-   free place of a row. All the Cleler blocks are 240 wide and 48 high (a long name goes on two lines); official blocks are as wide as
-   their name needs. Names are the ids of the features.
+   free place of a row. Blocks are 48 high, as wide as their name needs (about 10 per character plus 40) and their text is 18;
+   a very long name goes on two lines. Names are the ids of the features.
 2. **Keep the arrows readable by moving blocks, not by bending arrows.** A block that depends on another one can be shifted
    to the right of the one it depends on (as `common` and `github-dev` are), so that its arrows go up *between* two blocks of
    the row above instead of through one.
