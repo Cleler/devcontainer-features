@@ -1,16 +1,16 @@
 # Dependency graph (Excalidraw)
 
-The same graph as the Mermaid one of the [root README](../../../README.md#dependency-graph), drawn by hand in
-[Excalidraw](https://excalidraw.com) so that it stays readable:
+The dependency graph of the repository, shown in the [root README](../../../README.md#dependency-graph) (as the SVG), drawn by
+hand in [Excalidraw](https://excalidraw.com) so that it stays readable. The drawing is the only source: there is no other
+description of the graph to keep in sync.
 
 | File | What |
 | ---- | ---- |
 | `DEPENDENCY-GRAPH.excalidraw` | the drawing (the source: edit this one) |
 | `DEPENDENCY-GRAPH.svg` | its rendering (generated: never edit it) |
 
-**The drawing is part of the change of a feature**, like the Mermaid graph of the root `README.md`: when a PR adds or removes
-a feature, a `dependsOn`, an `installsAfter` or an official source, it updates the Mermaid graph **and** the Excalidraw drawing,
-in the same PR.
+**The drawing is part of the change of a feature**: when a PR adds or removes a feature, a `dependsOn`, an `installsAfter` or an
+official source, it updates the Excalidraw drawing in the same PR.
 
 **The SVG is generated.** After each push on `main`, the [Automated Maintenance](../../../.github/workflows/automated-maintenance.yaml)
 workflow renders the drawing and, if the SVG differs from the committed one, puts the new SVG in its maintenance PR (job
@@ -93,7 +93,7 @@ as its text allows.
    of the target.
 3. Re-spread the arrows of the sides that received a new one (centred, 24 apart) and give the new arrows their own run.
 4. Update the legend if a new kind of link is introduced.
-5. Commit the drawing with the Mermaid graph of the root `README.md` (render the SVG too if you want to see it, below).
+5. Commit the drawing (the maintenance renders the SVG; render it yourself if you want to see it, below).
 
 ## Render the SVG (or PNG)
 
