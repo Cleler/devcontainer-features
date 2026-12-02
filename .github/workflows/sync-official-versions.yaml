@@ -2,9 +2,9 @@ name: "PR - Sync Official Versions"
 on:
   pull_request:
     paths:
-      - 'official-versions/**'
+      - 'utils/official-versions/**'
 
-# Dependabot watches the official versions listed in official-versions/.devcontainer/devcontainer.json and opens a PR
+# Dependabot watches the official versions listed in utils/official-versions/.devcontainer/devcontainer.json and opens a PR
 # that bumps one of them. This workflow then merges the official changes between the two versions into our copy
 # (src/<id> and test/<id>, see .github/scripts/official-versions/sync.py), pushes the result on the PR and comments it. The push
 # is made with the token of the GitHub App so that the tests of the feature run on the PR.
@@ -37,9 +37,9 @@ jobs:
       - name: "Merge the official changes into our copy"
         id: sync
         run: |
-          git show "${{ github.event.pull_request.base.sha }}:official-versions/.devcontainer/devcontainer.json" > "${RUNNER_TEMP}/before.json"
+          git show "${{ github.event.pull_request.base.sha }}:utils/official-versions/.devcontainer/devcontainer.json" > "${RUNNER_TEMP}/before.json"
           status=0
-          python3 .github/scripts/official-versions/sync.py "${RUNNER_TEMP}/before.json" official-versions/.devcontainer/devcontainer.json > /dev/null || status=$?
+          python3 .github/scripts/official-versions/sync.py "${RUNNER_TEMP}/before.json" utils/official-versions/.devcontainer/devcontainer.json > /dev/null || status=$?
           echo "status=${status}" >> "${GITHUB_OUTPUT}"
           # A file (src, test) changed in the working tree? (the report and the commit message are untracked files)
           if [ -n "$(git status --porcelain -- src test)" ]; then echo "changed=true" >> "${GITHUB_OUTPUT}"; fi

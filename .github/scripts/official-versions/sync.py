@@ -3,7 +3,7 @@
 
 usage: sync.py <tracking-json-before> <tracking-json-after>
 
-The two files are official-versions/.devcontainer/devcontainer.json before and after the Dependabot bump. For every feature
+The two files are utils/official-versions/.devcontainer/devcontainer.json before and after the Dependabot bump. For every feature
 whose version changed (ghcr.io/<owner>/<repo>/<id>:<old> -> <new>) the files of the official feature at the tag
 feature_<id>_<old> (the base), at feature_<id>_<new> and ours are merged three ways:
 

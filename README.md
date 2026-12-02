@@ -118,6 +118,8 @@ Each feature documents its options and its requirements in its own README.
 
 A solid arrow means "depends on": the feature at the end of the arrow is installed along with the other one. A thick arrow means "installs after" (`installsAfter`: only an order, nothing is installed). A dashed arrow means "adapted from": the feature is a copy of the official one, kept up to date with it (see "Official versions" in [AGENTS.md](./AGENTS.md)).
 
+The same graph, with colours, is drawn in [utils/internal-dependencies/graph](./utils/internal-dependencies/graph) (Excalidraw drawing and its PNG): update both with this one.
+
 ```mermaid
 flowchart BT
     subgraph official["Official versions"]
