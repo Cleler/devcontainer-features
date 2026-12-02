@@ -23,7 +23,7 @@ official-versions/.devcontainer/devcontainer.json   # the official versions our 
 
 | Feature | Depends on | Description |
 | ------- | ---------- | ----------- |
-| `common` | `shell-history` | Base of a development container: user `vscode` with sudo (`common-utils`), git, Oh My Bash!, shell history |
+| `common` | `shell-history`, `common-utils` (official), `git` (official) | Base of a development container: user `vscode` with sudo (`common-utils`), git, Oh My Bash!, shell history |
 | `docker-outside-of-docker` | — | Docker CLI (Buildx, Compose) using the host's Docker socket |
 | `node` | — | Node.js via nvm, yarn, pnpm |
 | `shell-history` | — | Shell history (bash, zsh) kept across rebuilds, one per project (named volume `shell-history-<folder>-<devcontainerId>`) |
