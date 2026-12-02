@@ -24,17 +24,17 @@ Edit the drawing with the VS Code extension `pomdtr.excalidraw-editor` (it opens
 
 Two worlds, one above the other:
 
-- **Official versions** (top, grey dashed frame): the official features our features are based on or depend on, one dashed
+- **Official versions** (top, grey dashed frame): the official features the Cleler features are based on or depend on, one dashed
   frame per owner (`anthropics`, `devcontainers`, `helpers4`).
-- **Ours** (bottom, green frame `Cleler/devcontainer-features`): our features.
+- **Cleler** (bottom, green frame): the features of this repository.
 
 Three kinds of arrows, **all solid**; the importance is given by the thickness and the colour:
 
 | Arrow | Meaning | Colour | Thickness |
 | ----- | ------- | ------ | --------- |
 | `dependsOn` | the feature at the end of the arrow is installed along with the other one | red `#e03131` | 3 |
-| `installsAfter` | only an order, nothing is installed (concerns one feature, not two of ours) | violet `#7048e8` | 1.5 |
-| adapted from | our feature is a copy of the official one, kept up to date with it | dark grey `#495057` | 1.5 |
+| `installsAfter` | only an order, nothing is installed (concerns one feature, not two of Cleler's) | violet `#7048e8` | 1.5 |
+| adapted from | the Cleler feature is a copy of the official one, kept up to date with it | dark grey `#495057` | 1.5 |
 
 `dependsOn` is the main information, then "adapted from" and `installsAfter`, which have the same weight. Every arrow goes
 **up**: it starts from the feature that needs something and ends on what it needs.
@@ -46,16 +46,16 @@ Colours of the blocks (stroke / fill, same colours for the frame of the group):
 | anthropics | `#e8590c` | `#ffd8a8` |
 | devcontainers | `#1971c2` | `#a5d8ff` |
 | helpers4 | `#c2255c` | `#fcc2d7` |
-| ours | `#2f9e44` | `#b2f2bb` |
+| Cleler | `#2f9e44` | `#b2f2bb` |
 
 A legend (arrows and colours) sits in the free area at the bottom right of the green frame: keep it up to date and as small
 as its text allows.
 
 ## Rules of the layout
 
-1. **Blocks are aligned on rows.** In our frame, row 1 holds what the others depend on, row 2 what depends on row 1, and so
+1. **Blocks are aligned on rows.** In the Cleler frame, row 1 holds what the others depend on, row 2 what depends on row 1, and so
    on: *what is depended on is above, what depends is below*. A feature with no link (`alpine-fix-...`) takes the first
-   free place of a row. All our blocks are 240 wide and 48 high (a long name goes on two lines); official blocks are as wide as
+   free place of a row. All the Cleler blocks are 240 wide and 48 high (a long name goes on two lines); official blocks are as wide as
    their name needs. Names are the ids of the features.
 2. **Keep the arrows readable by moving blocks, not by bending arrows.** A block that depends on another one can be shifted
    to the right of the one it depends on (as `common` and `github-dev` are), so that its arrows go up *between* two blocks of
@@ -74,11 +74,11 @@ as its text allows.
 5. **Shape of an arrow**: vertical, then a horizontal run, then vertical again, with **rounded corners** (an Excalidraw
    *elbow arrow*, or a rounded arrow with a point before and after each corner). Never a diagonal.
 6. **No overlap**: each arrow has its **own** horizontal run (its own height) and its own vertical lines, so two arrows are
-   never drawn on top of each other. Short arrows between two rows of ours use the gap between these rows. Longer ones
+   never drawn on top of each other. Short arrows between two rows of the Cleler frame use the gap between these rows. Longer ones
    (towards the official blocks) use the free height between the two frames, the farthest source on the highest run.
    Crossings are accepted when they cannot be avoided, but keep them few.
 7. **Arrows are bound** to their blocks (drag the end of the arrow onto the block) so they follow when a block moves.
-8. The title of our frame is at its **bottom left**, so that no arrow crosses the text.
+8. The title of the Cleler frame is at its **bottom left**, so that no arrow crosses the text.
 
 ## Add or change a feature in the drawing
 
