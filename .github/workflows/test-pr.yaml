@@ -39,6 +39,10 @@ jobs:
               - './**/claude-plugin-devcontainer/**'
               - '!**/README.md'
               - '!**/NOTES.md'
+            common:
+              - './**/common/**'
+              - '!**/README.md'
+              - '!**/NOTES.md'
             docker-outside-of-docker:
               - './**/docker-outside-of-docker/**'
               - '!**/README.md'

@@ -1,0 +1,12 @@
+#!/bin/bash
+
+set -e
+
+source dev-container-features-test-lib
+
+check "Oh My Bash! cloned for vscode" test -f /home/vscode/.oh-my-bash/oh-my-bash.sh
+check "Oh My Bash! cloned for root" test -f /root/.oh-my-bash/oh-my-bash.sh
+check ".bashrc of vscode untouched" bash -c '! grep -qF oh-my-bash.sh /home/vscode/.bashrc'
+check ".bashrc of root untouched" bash -c '! grep -qF oh-my-bash.sh /root/.bashrc'
+
+reportResults

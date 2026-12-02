@@ -1,0 +1,39 @@
+{
+    "name": "Common",
+    "id": "common",
+    "version": "1.0.0",
+    "description": "A base for a development container: the non-root user vscode with sudo, git, Oh My Bash! and a shell history kept across rebuilds, on Debian/Ubuntu, RedHat/Fedora/Rocky and Alpine",
+    "documentationURL": "https://github.com/Cleler/devcontainer-features/tree/main/src/common",
+    "licenseURL": "https://github.com/Cleler/devcontainer-features/blob/main/LICENSE",
+    "options": {
+        "installOhMyBash": {
+            "type": "boolean",
+            "default": true,
+            "description": "Install Oh My Bash! and its .bashrc template?"
+        },
+        "installOhMyBashConfig": {
+            "type": "boolean",
+            "default": true,
+            "description": "Allow installing the default dev container .bashrc template?"
+        },
+        "ohMyBashTheme": {
+            "type": "string",
+            "default": "devcontainers",
+            "description": "Oh My Bash! theme to use (e.g., 'devcontainers', 'font', 'agnoster', 'powerline')."
+        }
+    },
+    "dependsOn": {
+        "ghcr.io/devcontainers/features/common-utils:2": {
+            "installZsh": "false",
+            "installOhMyZsh": "false",
+            "username": "vscode",
+            "userUid": "1000",
+            "userGid": "1000"
+        },
+        "ghcr.io/devcontainers/features/git:1": {
+            "version": "latest",
+            "ppa": "false"
+        },
+        "ghcr.io/Cleler/devcontainer-features/shell-history:1": {}
+    }
+}

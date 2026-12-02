@@ -1,0 +1,32 @@
+{
+    "theme": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "common": {
+                "ohMyBashTheme": "agnoster"
+            }
+        }
+    },
+    "no_oh_my_bash": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "common": {
+                "installOhMyBash": false
+            }
+        }
+    },
+    "no_oh_my_bash_config": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "common": {
+                "installOhMyBashConfig": false
+            }
+        }
+    },
+    "fedora": {
+        "image": "fedora:latest",
+        "features": {
+            "common": {}
+        }
+    }
+}
