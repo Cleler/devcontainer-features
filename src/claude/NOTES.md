@@ -2,6 +2,10 @@
 
 ## Requirements
 
+> [!WARNING]
+> This feature expects a **non-root user named `vscode`, with `sudo`** (its paths are `/home/vscode/...`). The Dev Containers
+> base images (`mcr.microsoft.com/devcontainers/base:*`) have it, and so does the [`common`](../common) feature of this repository, which creates it.
+
 The host directory must exist before the container is created (Docker refuses to bind-mount a missing path,
 and a Feature cannot create it for you):
 
