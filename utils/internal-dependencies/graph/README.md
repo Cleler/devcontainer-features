@@ -30,7 +30,9 @@ Two worlds, one above the other:
 
 The title of each frame is the **full address of the repository** (`github.com/<owner>/<repo>`), and the text carries the
 `https://` link (Excalidraw *Link*), so it can be opened from the drawing. A new official source gets its own dashed frame,
-named the same way. The legend keeps the short names of the owners.
+named the same way, on **one line** (never wrapped). The frames of the sources that hold a single feature (`anthropics`,
+`helpers4`) are in a row **above** the `devcontainers` frame: their arrows go up beside it, not through it. The legend keeps
+the short names of the owners.
 
 Three kinds of arrows, **all solid**; the importance is given by the thickness and the colour:
 
