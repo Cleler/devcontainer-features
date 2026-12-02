@@ -14,7 +14,7 @@ check ".bashrc of vscode loads Oh My Bash!" grep -qF 'oh-my-bash.sh' /home/vscod
 check ".bashrc of root loads Oh My Bash!" sudo grep -qF 'oh-my-bash.sh' /root/.bashrc
 check "default theme" grep -q '^OSH_THEME="devcontainers"' /home/vscode/.bashrc
 check "the devcontainers theme is installed" test -f /home/vscode/.oh-my-bash/custom/themes/devcontainers/devcontainers.theme.sh
-check "the prompt is set by the theme" su vscode -c 'bash -ic "eval \"\${PROMPT_COMMAND[*]}\"; [[ \$PS1 == *➜* ]]"'
+check "the prompt is set by the theme" bash -c 'if [ "$(id -u)" = 0 ]; then su vscode -c "bash -ic \"eval \\\"\\\${PROMPT_COMMAND[*]}\\\"; [[ \\\$PS1 == *➜* ]]\""; else bash -ic "eval \"\${PROMPT_COMMAND[*]}\"; [[ \$PS1 == *➜* ]]"; fi'
 check "files belong to vscode" bash -c '[ "$(stat -c %U /home/vscode/.oh-my-bash /home/vscode/.bashrc | sort -u)" = vscode ]'
 check "shell-history volume mounted" test -d /mnt/shell-history
 
