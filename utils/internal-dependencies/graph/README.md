@@ -6,11 +6,16 @@ The same graph as the Mermaid one of the [root README](../../../README.md#depend
 | File | What |
 | ---- | ---- |
 | `DEPENDENCY-GRAPH.excalidraw` | the drawing (the source: edit this one) |
-| `DEPENDENCY-GRAPH.png` | its export (generated: never edit it, regenerate it) |
+| `DEPENDENCY-GRAPH.svg` | its rendering (generated: never edit it) |
 
-**The drawing and the PNG are part of the change of a feature**, like the Mermaid graph of the root `README.md`: when a PR adds
-or removes a feature, a `dependsOn`, an `installsAfter` or an official source, it updates the Mermaid graph, the Excalidraw
-drawing **and the PNG**, all in the same PR. If the `.excalidraw` changes, the PNG is regenerated and committed with it.
+**The drawing is part of the change of a feature**, like the Mermaid graph of the root `README.md`: when a PR adds or removes
+a feature, a `dependsOn`, an `installsAfter` or an official source, it updates the Mermaid graph **and** the Excalidraw drawing,
+in the same PR.
+
+**The SVG is generated.** After each push on `main`, the [Automated Maintenance](../../../.github/workflows/automated-maintenance.yaml)
+workflow renders the drawing and, if the SVG differs from the committed one, puts the new SVG in its maintenance PR (job
+`check-graph`, script [render-graph.sh](../../../.github/scripts/maintenance/render-graph.sh)). You can also render it
+yourself (below) and commit it with the drawing: the result is the same, so the maintenance then finds nothing to do.
 
 Edit the drawing with the VS Code extension `pomdtr.excalidraw-editor` (it opens `*.excalidraw`) or on excalidraw.com
 (*Open*, then save the file back here).
@@ -82,28 +87,24 @@ as its text allows.
    of the target.
 3. Re-spread the arrows of the sides that received a new one (centred, 24 apart) and give the new arrows their own run.
 4. Update the legend if a new kind of link is introduced.
-5. Regenerate the PNG (below) and commit both files, with the Mermaid graph of the root `README.md`.
+5. Commit the drawing with the Mermaid graph of the root `README.md` (render the SVG too if you want to see it, below).
 
-## Export the PNG (or SVG)
+## Render the SVG (or PNG)
 
-From the root of the repository:
+With the Excalidraw CLI (MIT, Node.js 22+), from the root of the repository:
 
 ```bash
-# once: the browser used by the exporter (Playwright's Firefox)
-npx playwright install firefox
-
-# PNG (scale 2, white background, no scene embedded)
-npx -y excalidraw-brute-export-cli \
-  -i utils/internal-dependencies/graph/DEPENDENCY-GRAPH.excalidraw \
-  -o utils/internal-dependencies/graph/DEPENDENCY-GRAPH.png \
-  -f png -b true -d false -e false -s 2 --headless true
-
-# SVG instead: same command with -f svg and a .svg output
+.github/scripts/maintenance/render-graph.sh          # writes utils/internal-dependencies/graph/DEPENDENCY-GRAPH.svg
 ```
 
-The exporter drives the real Excalidraw web app in a headless Firefox, so the image is what Excalidraw shows, and it needs
-network access. Commit the new `DEPENDENCY-GRAPH.png` with the `.excalidraw`.
+which runs `npx -y @excalidraw/cli@1.1.2 render <drawing> --out <svg>` (the version is pinned: the SVG must not change from
+one run to the other). Use `--out something.png --scale 2` to get a PNG to look at (not committed).
+The CLI drives a Chrome, Chromium, Edge or Firefox that is already installed, nothing is uploaded and no account is needed
+([documentation](https://plus.excalidraw.com/docs/cli/rendering)). The runners of GitHub have Chrome.
 
-> **Not on Alpine.** Playwright's Firefox is a glibc build: it does not start in an Alpine container (`spawn ... ENOENT`).
-> Run the export on the host or in a Debian/Ubuntu container, or export by hand from Excalidraw (*Export image*: PNG, scale
-> 2x, background on, "embed scene" off).
+In a container without browser, install one and point the CLI at it:
+
+```bash
+sudo apk add chromium                                   # Alpine; apt install chromium on Debian/Ubuntu
+EXCALIDRAW_BROWSER_PATH=/usr/bin/chromium .github/scripts/maintenance/render-graph.sh
+```
