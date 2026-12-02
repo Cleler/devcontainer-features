@@ -25,8 +25,12 @@ Edit the drawing with the VS Code extension `pomdtr.excalidraw-editor` (it opens
 Two worlds, one above the other:
 
 - **Official versions** (top, grey dashed frame): the official features the Cleler features are based on or depend on, one dashed
-  frame per owner (`anthropics`, `devcontainers`, `helpers4`).
-- **Cleler** (bottom, green frame): the features of this repository.
+  frame per source repository (`anthropics/devcontainer-features`, `devcontainers/features`, `helpers4/devcontainer`).
+- **Cleler** (bottom, green frame): the features of this repository (`Cleler/devcontainer-features`).
+
+The title of each frame is the **full address of the repository** (`github.com/<owner>/<repo>`), and the text carries the
+`https://` link (Excalidraw *Link*), so it can be opened from the drawing. A new official source gets its own dashed frame,
+named the same way. The legend keeps the short names of the owners.
 
 Three kinds of arrows, **all solid**; the importance is given by the thickness and the colour:
 
