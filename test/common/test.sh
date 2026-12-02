@@ -5,7 +5,8 @@ set -e
 source dev-container-features-test-lib
 
 check "user vscode exists" id vscode
-check "vscode has passwordless sudo" su vscode -c "sudo -n true"
+# The test runs as root or as vscode, depending on the image
+check "vscode has passwordless sudo" bash -c 'if [ "$(id -u)" = 0 ]; then su vscode -c "sudo -n true"; else sudo -n true; fi'
 check "git installed" git --version
 check "Oh My Bash! installed for vscode" test -f /home/vscode/.oh-my-bash/oh-my-bash.sh
 check "Oh My Bash! installed for root" sudo test -f /root/.oh-my-bash/oh-my-bash.sh
