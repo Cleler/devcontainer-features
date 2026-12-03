@@ -55,4 +55,5 @@ The same as `github-cli`: Debian/Ubuntu (`apt`) and Alpine (`apk`).
 
 | Version | Notes |
 | ------- | ----- |
+| 1.0.1 | Make github-dev an independent feature, without the gh-auth script ([628d921](https://github.com/Cleler/devcontainer-features/commit/628d92103b8e6190245d80ac711c7ce572e45c29)) |
 | 1.0.0 | Initial version |
