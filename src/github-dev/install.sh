@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
-# Prepares what the mount of hosts.yml needs (see "mounts" in devcontainer-feature.json).
-# gh itself comes from the github-cli feature (dependsOn), which also supports Alpine.
+# gh itself comes from the github-cli feature (dependsOn), which also supports Alpine: this script only checks that it is there.
+# The extensions of the editor are installed by the editor (see "customizations" in devcontainer-feature.json).
 
 set -e
 
@@ -12,19 +12,9 @@ fi
 
 echo "Activating feature 'github-dev'"
 
-if ! gh --version >/dev/null 2>&1; then
+if ! gh --version > /dev/null 2>&1; then
     echo "gh not found: the github-cli feature should have installed it"
     exit 1
-fi
-
-# Docker would create ~/.config/gh owned by root when it bind-mounts hosts.yml: create it for vscode first
-if id -u vscode >/dev/null 2>&1; then
-    for dir in /home/vscode/.config /home/vscode/.config/gh; do
-        if [ ! -d "${dir}" ]; then
-            mkdir "${dir}"
-            chown vscode:"$(id -gn vscode)" "${dir}"
-        fi
-    done
 fi
 
 echo "Done!"

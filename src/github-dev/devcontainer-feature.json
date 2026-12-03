@@ -1,20 +1,13 @@
 {
     "name": "GitHub Dev",
     "id": "github-dev",
-    "version": "1.0.1",
-    "description": "GitHub CLI (gh) with a token shared between devcontainers, and the GitHub extensions of the editor (Pull Requests & Issues, GitHub Actions).",
+    "version": "2.0.0",
+    "description": "GitHub CLI (gh) and the GitHub extensions of the editor (Pull Requests & Issues, GitHub Actions).",
     "documentationURL": "https://github.com/Cleler/devcontainer-features/tree/main/src/github-dev",
     "licenseURL": "https://github.com/Cleler/devcontainer-features/blob/main/LICENSE",
     "dependsOn": {
         "ghcr.io/Cleler/devcontainer-features/github-cli:1": {}
     },
-    "mounts": [
-        {
-            "source": "${localEnv:HOME}/.config/gh/hosts-devcontainer.yml",
-            "target": "/home/vscode/.config/gh/hosts.yml",
-            "type": "bind"
-        }
-    ],
     "customizations": {
         "vscode": {
             "extensions": [
