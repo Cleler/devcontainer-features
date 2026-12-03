@@ -1,5 +1,5 @@
 {
-    "image": "mcr.microsoft.com/devcontainers/base:alpine",
+    "image": "alpine:latest",
     "customizations": {
         "vscode": {
             "settings": {
@@ -18,9 +18,21 @@
         }
     },
     "features": {
-        "ghcr.io/Cleler/devcontainer-features/alpine-fix-dev-containers-oss-extension:1": {},
-        "ghcr.io/Cleler/devcontainer-features/node:1": {},
-        "ghcr.io/Cleler/devcontainer-features/docker-outside-of-docker:1": {}
+        // Initialize the alpine container
+        "ghcr.io/Cleler/devcontainer-features/common:1": {},
+        
+        // Install Claude and Github (extension, cli, auth and config)
+        "ghcr.io/Cleler/devcontainer-features/claude:1": {},
+        "ghcr.io/Cleler/devcontainer-features/github-dev:1": {}, 
+        
+        // For devcontainers cli installation via npm
+        "ghcr.io/Cleler/devcontainer-features/node:1": {}, 
+        
+        // To run tests directly on docker host
+        "ghcr.io/Cleler/devcontainer-features/docker-outside-of-docker:1": {}, 
+        
+        // Fix the dev container oss vscodium extension to run on alpine image
+        "ghcr.io/Cleler/devcontainer-features/alpine-fix-dev-containers-oss-extension:1": {}
     },
     "updateContentCommand": "npm install -g @devcontainers/cli"
 }
