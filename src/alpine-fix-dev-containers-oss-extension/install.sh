@@ -1,9 +1,10 @@
-#!/bin/bash
+#!/bin/sh
 #
 # Installs the scripts that replace, in an Alpine container, the glibc VSCodium server downloaded by the
 # dev-containers-oss extension with its musl build. The server is only downloaded when the editor attaches, long after
 # this build: the fix is done at runtime by fix-server.sh, started by the postStartCommand (see start.sh).
 # On any other distribution the scripts are installed too (the postStartCommand has to find its file) but do nothing.
+# A POSIX sh script: on a bare Alpine image there is no bash yet when this feature runs (it installs it below).
 
 set -e
 
@@ -25,7 +26,7 @@ fi
 
 mkdir -p "${SHARE_DIR}"
 for script in start.sh fix-server.sh; do
-    cp "$(dirname "${BASH_SOURCE[0]}")/${script}" "${SHARE_DIR}/${script}"
+    cp "$(dirname "$0")/${script}" "${SHARE_DIR}/${script}"
     chmod 755 "${SHARE_DIR}/${script}"
 done
 

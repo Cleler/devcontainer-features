@@ -130,7 +130,7 @@ Ubuntu 26.04 LTS (Resolute) now has moby-cli packages available, so the feature 
 
 ## Source
 
-This feature is taken from [devcontainers/features](https://github.com/devcontainers/features/tree/main/src/docker-outside-of-docker), with the Alpine (apk) support added on top of it.
+This feature is taken from [devcontainers/features](https://github.com/devcontainers/features/tree/main/src/docker-outside-of-docker), with the Alpine (apk) support added on top of it, and the Copilot-specific VS Code setting (`customizations`) removed.
 
 
 ---
