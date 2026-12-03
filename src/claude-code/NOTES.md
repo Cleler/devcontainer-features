@@ -43,6 +43,9 @@ build a whitelist of allowed domains and IP addresses, allow the established con
 and block everything else. To allow other domains, modify the script at `/usr/local/bin/init-firewall.sh`.
 Unlike the official script, a domain that does not resolve (`statsig.anthropic.com` no longer does) is skipped with a
 warning instead of stopping the firewall.
+There is no `aggregate` package on Alpine (only `aggregate6`, in the testing repository of edge, not in the stable releases):
+it is not installed there, and the script then keeps only the IPv4 ranges of GitHub, without duplicates, itself. Before,
+the installation of all the packages of the firewall failed on Alpine because of that missing package.
 
 ## Changelog
 
