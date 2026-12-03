@@ -7,7 +7,7 @@ Installs the GitHub CLI. Auto-detects latest version and installs needed depende
 
 ```json
 "features": {
-    "ghcr.io/Cleler/devcontainer-features/github-cli:2": {}
+    "ghcr.io/Cleler/devcontainer-features/github-cli:1": {}
 }
 ```
 
@@ -76,7 +76,7 @@ Private extensions can be installed when `GH_TOKEN` or `GITHUB_TOKEN` is availab
 
 | Version | Notes |
 | ------- | ----- |
-| 2.0.0 | `gh` is authenticated: the host file `~/.config/gh/hosts-devcontainer.yml` is mounted as its `hosts.yml` (moved here from `github-dev`), so it must exist on the host |
+| 1.1.0 | `gh` is authenticated: the host file `~/.config/gh/hosts-devcontainer.yml` is mounted as its `hosts.yml` (moved here from `github-dev`), so it must exist on the host |
 | 1.0.0 | Initial version: the official `github-cli` feature (1.1.3), with Alpine (apk) support |
 
 ## Source
