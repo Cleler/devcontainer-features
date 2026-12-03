@@ -26,7 +26,7 @@ utils/internal-dependencies/graph/   # the dependency graph as an Excalidraw dra
 | ------- | ---------- | ----------- |
 | `common` | `shell-history`, `common-utils` (official), `git` (official) | Base of a development container: user `vscode` with sudo (`common-utils`), git, Oh My Bash!, shell history |
 | `docker-outside-of-docker` | — | Docker CLI (Buildx, Compose) using the host's Docker socket |
-| `github-cli` | — | GitHub CLI (`gh`) and its extensions |
+| `github-cli` | — | GitHub CLI (`gh`), its extensions and its authentication (a token file of the host, mounted) |
 | `github-dev` | `github-cli` | GitHub CLI with a token shared between devcontainers, and the GitHub extensions of the editor |
 | `node` | — | Node.js via nvm, yarn, pnpm |
 | `shell-history` | — | Shell history (bash, zsh) kept across rebuilds, one per project (named volume `shell-history-<folder>-<devcontainerId>`), with Atuin |

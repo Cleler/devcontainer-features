@@ -56,5 +56,11 @@
         "extensions": "dlvhdr/gh-dash,github/gh-aw"
       }
     }
+  },
+  "hosts_mount": {
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+    "features": {
+      "github-cli": {}
+    }
   }
 }
