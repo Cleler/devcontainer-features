@@ -107,6 +107,9 @@ devcontainer features test --global-scenarios-only .                            
 - **`dependsOn` is resolved from the published registry**, not from `src/`: only the feature under test is built from the
   working tree. A change that needs an unreleased dependency fails until the dependency is released: release it in its
   own PR first.
+- **The options of a `dependsOn` can't be overridden by the user**: a feature declared with other options is a different
+  feature, so both are installed (checked with `devcontainer read-configuration --include-features-configuration`). That is
+  why a dependency can't be configured through its parent, and why the NOTES must not tell to declare it with other options.
 - Global scenarios (`test/_global/`) are named after their script, and only run when a feature they use changed.
 
 ## Versions, publication and tags

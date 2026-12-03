@@ -18,18 +18,10 @@ chmod 600 ~/.config/gh/hosts-devcontainer.yml
 
 (or `touch ~/.config/gh/hosts-devcontainer.yml` to start without a token, `GH_TOKEN` still works).
 
-Depends on the [github-cli](../github-cli) feature of this repository, which installs `gh` (and supports Alpine). To choose the
-version of `gh` or to install extensions of `gh`, set the options of `github-cli` in your `devcontainer.json`: they apply to the
-copy installed by this feature.
-
-```json
-{
-  "features": {
-    "ghcr.io/Cleler/devcontainer-features/github-dev:1": {},
-    "ghcr.io/Cleler/devcontainer-features/github-cli:1": { "version": "2.50.0" }
-  }
-}
-```
+Depends on the [github-cli](../github-cli) feature of this repository, which installs `gh` (and supports Alpine), in its
+default version and without extensions of `gh`. Do not declare `github-cli` yourself with other options (a version, extensions)
+to change that: the options are part of the identity of a feature, so the `github-cli` of `dependsOn` and yours would both be
+installed.
 
 ## How it works
 
