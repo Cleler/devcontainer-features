@@ -1,0 +1,12 @@
+{
+    "name": "Override the options of the dependencies",
+    "id": "override-dependencies-options",
+    "version": "1.0.0",
+    "description": "Overrides the options of the features that other features depend on (dependsOn), which devcontainer.json cannot do. List it first in overrideFeatureInstallOrder.",
+    "documentationURL": "https://github.com/Cleler/devcontainer-features/tree/main/src/override-dependencies-options",
+    "licenseURL": "https://github.com/Cleler/devcontainer-features/blob/main/LICENSE",
+    "options": {},
+    "containerEnv": {
+        "BASH_ENV": "/usr/local/share/override-dependencies-options/hook.sh"
+    }
+}

@@ -29,6 +29,7 @@ utils/internal-dependencies/graph/   # the dependency graph as an Excalidraw dra
 | `github-cli` | — | GitHub CLI (`gh`), its extensions and its authentication (a token file of the host, mounted) |
 | `github-dev` | `github-cli` | The GitHub extensions of the editor (Pull Requests, Actions), with the GitHub CLI of `github-cli` |
 | `node` | — | Node.js via nvm, yarn, pnpm |
+| `override-dependencies-options` | — | Overrides the options of the features that others depend on (`dependsOn`), through a `BASH_ENV` hook read by the bash install scripts of the next features |
 | `shell-history` | — | Shell history (bash, zsh) kept across rebuilds, one per project (named volume `shell-history-<folder>-<devcontainerId>`), with Atuin |
 | `alpine-fix-dev-containers-oss-extension` | — | Replaces the glibc VSCodium server of the dev-containers-oss extension with the musl one on Alpine (a background watcher started by `postStartCommand`); does nothing elsewhere |
 | `claude-code` | `node` | Claude Code CLI |
@@ -112,7 +113,8 @@ devcontainer features test --global-scenarios-only .                            
   own PR first.
 - **The options of a `dependsOn` can't be overridden by the user**: a feature declared with other options is a different
   feature, so both are installed (checked with `devcontainer read-configuration --include-features-configuration`). That is
-  why a dependency can't be configured through its parent, and why the NOTES must not tell to declare it with other options.
+  why a dependency can't be configured through its parent, and why the NOTES must not tell to declare it with other options. The feature
+  `override-dependencies-options` is the way around it (a `BASH_ENV` hook: it only reaches bash install scripts, see its NOTES).
 - Global scenarios (`test/_global/`) are named after their script, and only run when a feature they use changed.
 
 ## Versions, publication and tags

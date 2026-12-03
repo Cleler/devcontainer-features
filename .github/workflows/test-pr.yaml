@@ -59,6 +59,10 @@ jobs:
               - './**/node/**'
               - '!**/README.md'
               - '!**/NOTES.md'
+            override-dependencies-options:
+              - './**/override-dependencies-options/**'
+              - '!**/README.md'
+              - '!**/NOTES.md'
             shell-history:
               - './**/shell-history/**'
               - '!**/README.md'
