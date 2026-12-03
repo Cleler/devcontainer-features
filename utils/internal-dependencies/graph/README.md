@@ -25,13 +25,13 @@ Edit the drawing with the VS Code extension `pomdtr.excalidraw-editor` (it opens
 Two worlds, one above the other:
 
 - **Official versions** (top, grey dashed frame): the official features the Cleler features are based on or depend on, one dashed
-  frame per source repository (`anthropics/devcontainer-features`, `devcontainers/features`, `helpers4/devcontainer`).
+  frame per source repository (`anthropics/devcontainer-features`, `devcontainers/features`).
 - **Cleler** (bottom, green frame): the features of this repository (`Cleler/devcontainer-features`).
 
 The title of each frame is the **full address of the repository** (`github.com/<owner>/<repo>`), and the text carries the
 `https://` link (Excalidraw *Link*), so it can be opened from the drawing. A new official source gets its own dashed frame,
-named the same way, on **one line** (never wrapped). The frames of the sources that hold a single feature (`anthropics`,
-`helpers4`) are in a row **above** the `devcontainers` frame: their arrows go up beside it, not through it. The legend keeps
+named the same way, on **one line** (never wrapped). The frame of a source that holds a single feature (`anthropics`)
+is in a row **above** the `devcontainers` frame: their arrows go up beside it, not through it. The legend keeps
 the short names of the owners.
 
 Three kinds of arrows, **all solid**; the importance is given by the thickness and the colour:
@@ -51,7 +51,6 @@ Colours of the blocks (stroke / fill, same colours for the frame of the group):
 | ----- | ------ | ---- |
 | anthropics | `#e8590c` | `#ffd8a8` |
 | devcontainers | `#1971c2` | `#a5d8ff` |
-| helpers4 | `#c2255c` | `#fcc2d7` |
 | Cleler | `#2f9e44` | `#b2f2bb` |
 
 A legend (arrows and colours) sits in the free area at the bottom right of the green frame, with the **same text size as the
