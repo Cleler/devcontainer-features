@@ -78,6 +78,12 @@ Node.js (via nvm), yarn and pnpm.
 
 [📖 Documentation](./src/node/README.md)
 
+### override-dependencies-options
+
+Overrides the options of the features that other features depend on, which a `devcontainer.json` cannot do (`common-utils:2/installZsh`, `shell-history:1/maxHistorySize`...).
+
+[📖 Documentation](./src/override-dependencies-options/README.md)
+
 ### shell-history
 
 The history of bash and zsh, kept across rebuilds, with one history per project, and Atuin on top of it.
@@ -112,6 +118,7 @@ Each feature documents its options and its requirements in its own README.
 | [github-cli](./src/github-cli) | GitHub CLI (`gh`), its extensions and its authentication (a token file of the host, mounted) | — | [README](./src/github-cli/README.md) |
 | [github-dev](./src/github-dev) | The GitHub extensions of the editor (Pull Requests, Actions), with the GitHub CLI of `github-cli` | `github-cli` | [README](./src/github-dev/README.md) |
 | [node](./src/node) | Node.js via nvm, yarn, pnpm | — | [README](./src/node/README.md) |
+| [override-dependencies-options](./src/override-dependencies-options) | Overrides the options of the features that others depend on (`dependsOn`) | — | [README](./src/override-dependencies-options/README.md) |
 | [shell-history](./src/shell-history) | Shell history (bash, zsh) kept across rebuilds, one per project, with Atuin | — | [README](./src/shell-history/README.md) |
 
 ## Dependency Graph

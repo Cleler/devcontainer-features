@@ -1,0 +1,74 @@
+{
+    "force_option": {
+        "image": "debian:12",
+        "features": {
+            "ghcr.io/devcontainers/features/common-utils:2": {
+                "installZsh": false,
+                "installOhMyZsh": false
+            },
+            "override-dependencies-options": {
+                "ghcr.io/devcontainers/features/common-utils:2/installZsh": true
+            }
+        },
+        "overrideFeatureInstallOrder": [
+            "./override-dependencies-options"
+        ]
+    },
+    "no_match": {
+        "image": "debian:12",
+        "features": {
+            "ghcr.io/devcontainers/features/common-utils:2": {
+                "installZsh": false,
+                "installOhMyZsh": false
+            },
+            "override-dependencies-options": {
+                "ghcr.io/devcontainers/features/common-utils:9/installZsh": true
+            }
+        },
+        "overrideFeatureInstallOrder": [
+            "./override-dependencies-options"
+        ]
+    },
+    "most_specific": {
+        "image": "debian:12",
+        "features": {
+            "ghcr.io/devcontainers/features/common-utils:2": {
+                "installZsh": false,
+                "installOhMyZsh": false
+            },
+            "override-dependencies-options": {
+                "ghcr.io/devcontainers/features/common-utils/installZsh": false,
+                "ghcr.io/devcontainers/features/common-utils:2/installZsh": true
+            }
+        },
+        "overrideFeatureInstallOrder": [
+            "./override-dependencies-options"
+        ]
+    },
+    "dependency_of_common": {
+        "image": "debian:12",
+        "features": {
+            "ghcr.io/Cleler/devcontainer-features/common:1": {},
+            "override-dependencies-options": {
+                "ghcr.io/Cleler/devcontainer-features/shell-history:1/maxHistorySize": "10000",
+                "ghcr.io/devcontainers/features/common-utils:2/installZsh": true,
+                "ghcr.io/devcontainers/features/common-utils:2/installOhMyZsh": true
+            }
+        },
+        "overrideFeatureInstallOrder": [
+            "./override-dependencies-options"
+        ]
+    },
+    "common_options": {
+        "image": "debian:12",
+        "features": {
+            "ghcr.io/Cleler/devcontainer-features/common:1": {},
+            "override-dependencies-options": {
+                "ghcr.io/Cleler/devcontainer-features/common:1/ohMyBashTheme": "agnoster"
+            }
+        },
+        "overrideFeatureInstallOrder": [
+            "./override-dependencies-options"
+        ]
+    }
+}
