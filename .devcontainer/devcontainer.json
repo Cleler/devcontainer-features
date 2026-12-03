@@ -34,5 +34,6 @@
         // Fix the dev container oss vscodium extension to run on alpine image
         "ghcr.io/Cleler/devcontainer-features/alpine-fix-dev-containers-oss-extension:1": {}
     },
-    "updateContentCommand": "npm install -g @devcontainers/cli"
+    "updateContentCommand": "npm install -g @devcontainers/cli",
+    "remoteUser": "vscode"
 }
