@@ -29,7 +29,7 @@ utils/internal-dependencies/graph/   # the dependency graph as an Excalidraw dra
 | `github-cli` | — | GitHub CLI (`gh`) and its extensions |
 | `github-dev` | `github-cli` | GitHub CLI with a token shared between devcontainers, and the GitHub extensions of the editor |
 | `node` | — | Node.js via nvm, yarn, pnpm |
-| `shell-history` | — | Shell history (bash, zsh) kept across rebuilds, one per project (named volume `shell-history-<folder>-<devcontainerId>`) |
+| `shell-history` | — | Shell history (bash, zsh) kept across rebuilds, one per project (named volume `shell-history-<folder>-<devcontainerId>`), with Atuin |
 | `alpine-fix-dev-containers-oss-extension` | — | Replaces the glibc VSCodium server of the dev-containers-oss extension with the musl one on Alpine (a background watcher started by `postStartCommand`); does nothing elsewhere |
 | `claude-code` | `node` | Claude Code CLI |
 | `claude` | `claude-code` | Claude Code (CLI + VS Code extension), configuration shared between all devcontainers |

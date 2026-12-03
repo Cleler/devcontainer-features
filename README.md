@@ -80,7 +80,7 @@ Node.js (via nvm), yarn and pnpm.
 
 ### shell-history
 
-The history of bash and zsh, kept across rebuilds, with one history per project.
+The history of bash and zsh, kept across rebuilds, with one history per project, and Atuin on top of it.
 
 [📖 Documentation](./src/shell-history/README.md)
 
@@ -112,7 +112,7 @@ Each feature documents its options and its requirements in its own README.
 | [github-cli](./src/github-cli) | GitHub CLI (`gh`) and its extensions | — | [README](./src/github-cli/README.md) |
 | [github-dev](./src/github-dev) | GitHub CLI with a token shared between devcontainers, and the GitHub extensions of the editor | `github-cli` | [README](./src/github-dev/README.md) |
 | [node](./src/node) | Node.js via nvm, yarn, pnpm | — | [README](./src/node/README.md) |
-| [shell-history](./src/shell-history) | Shell history (bash, zsh) kept across rebuilds, one per project | — | [README](./src/shell-history/README.md) |
+| [shell-history](./src/shell-history) | Shell history (bash, zsh) kept across rebuilds, one per project, with Atuin | — | [README](./src/shell-history/README.md) |
 
 ## Dependency Graph
 

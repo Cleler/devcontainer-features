@@ -62,4 +62,9 @@ export SAVEHIST=${ZSH_SIZE}
 setopt INC_APPEND_HISTORY"
 fi
 
+# Atuin, when the feature installed it
+if [ "$(cat /usr/local/share/shell-history/install-atuin 2> /dev/null)" = true ] && command -v atuin > /dev/null 2>&1; then
+    /usr/local/share/shell-history/setup-atuin.sh || echo "(!) Atuin could not be set up: bash and zsh keep their own history only."
+fi
+
 echo "Done!"

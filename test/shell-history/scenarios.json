@@ -34,5 +34,21 @@
         "features": {
             "shell-history": {}
         }
+    },
+    "no_atuin": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "shell-history": {
+                "installAtuin": false
+            }
+        }
+    },
+    "atuin_version": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "shell-history": {
+                "atuinVersion": "18.23.0"
+            }
+        }
     }
 }
