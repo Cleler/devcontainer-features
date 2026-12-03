@@ -48,7 +48,8 @@ get_firewall_packages() {
     
     case "$pkg_manager" in
         apt) echo "iptables ipset dnsutils jq curl aggregate" ;;
-        apk) echo "iptables ipset bind-tools jq curl aggregate" ;;
+        # No 'aggregate' on Alpine (see init-firewall.sh)
+        apk) echo "iptables ipset bind-tools jq curl" ;;
         dnf|yum) echo "iptables ipset bind-utils jq curl aggregate" ;;
         *) echo "" ;;
     esac

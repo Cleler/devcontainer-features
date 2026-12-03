@@ -48,7 +48,11 @@ while read -r cidr; do
     fi
     echo "Adding GitHub range $cidr"
     ipset add allowed-domains "$cidr"
-done < <(echo "$gh_ranges" | jq -r '(.web + .api + .git)[]' | aggregate -q)
+done < <(echo "$gh_ranges" | jq -r '(.web + .api + .git)[]' | {
+    # Differs from the official script: there is no 'aggregate' package on Alpine (only 'aggregate6', in the testing repository of
+    # edge). Without it, drop the IPv6 ranges (only IPv4 is accepted below, as 'aggregate' does) and the duplicates.
+    if command -v aggregate >/dev/null 2>&1; then aggregate -q; else grep -v ':' | sort -u; fi
+})
 
 # Resolve and add other allowed domains
 for domain in \
