@@ -352,5 +352,16 @@ if [ -n "${EXTENSIONS}" ]; then
     fi
 fi
 
+# Differs from the official feature: the folder of the mount of hosts.yml (see "mounts" in devcontainer-feature.json).
+# Docker would create ~/.config/gh owned by root when it bind-mounts the file, and gh could not write its own files there.
+if id -u vscode >/dev/null 2>&1; then
+    for dir in /home/vscode/.config /home/vscode/.config/gh; do
+        if [ ! -d "${dir}" ]; then
+            mkdir "${dir}"
+            chown vscode:"$(id -gn vscode)" "${dir}"
+        fi
+    done
+fi
+
 # Clean up
 rm -rf /var/lib/apt/lists/*

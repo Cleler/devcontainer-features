@@ -46,7 +46,7 @@ jobs:
       - name: "Create the host dir mounted by the 'claude' feature"
         run: mkdir -p ~/.claude/devcontainer
 
-      - name: "Create the host file mounted by the 'github-dev' feature"
+      - name: "Create the host file mounted by the 'github-cli' feature"
         run: mkdir -p ~/.config/gh && touch ~/.config/gh/hosts-devcontainer.yml
 
       - name: "Install latest devcontainer CLI"

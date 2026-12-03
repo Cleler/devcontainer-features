@@ -1,6 +1,6 @@
 {
     "id": "github-cli",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "name": "GitHub CLI",
     "documentationURL": "https://github.com/Cleler/devcontainer-features/tree/main/src/github-cli",
     "licenseURL": "https://github.com/Cleler/devcontainer-features/blob/main/LICENSE",
@@ -28,5 +28,12 @@
     "installsAfter": [
         "ghcr.io/devcontainers/features/common-utils",
         "ghcr.io/devcontainers/features/git"
+    ],
+    "mounts": [
+        {
+            "source": "${localEnv:HOME}/.config/gh/hosts-devcontainer.yml",
+            "target": "/home/vscode/.config/gh/hosts.yml",
+            "type": "bind"
+        }
     ]
 }
