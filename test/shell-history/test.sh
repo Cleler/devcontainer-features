@@ -34,6 +34,16 @@ check "bash history is written to the volume" bash -ic 'history -s shell_history
 check "bash history has no limit by default" bash -ic '[ "$HISTSIZE" = -1 ] && [ "$HISTFILESIZE" = -1 ]'
 check "the bashrc block is there once" bash -c '[ "$(grep -c ">>> shell-history >>>" "$HOME/.bashrc")" = 1 ]'
 
+# Atuin (installed by default)
+check "atuin is installed" atuin --version
+check "the configuration of atuin is in the volume" bash -c '[ "$(readlink "${XDG_CONFIG_HOME:-$HOME/.config}/atuin")" = /mnt/shell-history/atuin/config ]'
+check "the data of atuin is in the volume" bash -c '[ "$(readlink "${XDG_DATA_HOME:-$HOME/.local/share}/atuin")" = /mnt/shell-history/atuin/data ]'
+check "the default configuration of the feature is written" grep -q 'search_mode = "daemon-fuzzy"' /mnt/shell-history/atuin/config/config.toml
+check "atuin is enabled in bash" bash -ic 'type -t __atuin_history'
+check "a command recorded by atuin lands in the volume" bash -c 'export ATUIN_SESSION=$(atuin uuid); id=$(atuin history start -- echo atuin_marker); atuin history end --exit 0 "$id"; test -f /mnt/shell-history/atuin/data/history.db && atuin history last --cmd-only | grep -q atuin_marker'
+check "the atuin block of the bashrc is there once" bash -c '[ "$(grep -c ">>> atuin >>>" "$HOME/.bashrc")" = 1 ]'
+check "the history of bash is still kept by bash" bash -ic 'case "$HISTFILE" in /mnt/shell-history/*) exit 0 ;; *) exit 1 ;; esac'
+
 # Report result
 # If any of the checks above exited with a non-zero exit code, the test will fail.
 reportResults

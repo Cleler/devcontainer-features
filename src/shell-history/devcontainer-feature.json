@@ -1,8 +1,8 @@
 {
     "name": "Shell History",
     "id": "shell-history",
-    "version": "1.0.1",
-    "description": "Keeps the history of bash and zsh across the rebuilds of a devcontainer, with one history per project",
+    "version": "1.1.0",
+    "description": "Keeps the history of bash and zsh across the rebuilds of a devcontainer, with one history per project, and installs Atuin (Ctrl-R and the up arrow) on top of it",
     "documentationURL": "https://github.com/Cleler/devcontainer-features/tree/main/src/shell-history",
     "licenseURL": "https://github.com/Cleler/devcontainer-features/blob/main/LICENSE",
     "options": {
@@ -14,6 +14,19 @@
             ],
             "default": "unlimited",
             "description": "Number of history entries kept, in memory and in the history file, or 'unlimited'."
+        },
+        "installAtuin": {
+            "type": "boolean",
+            "default": true,
+            "description": "Install Atuin, a shell history kept in a SQLite database, and enable it in bash and zsh. Its data and its configuration are kept in the history volume."
+        },
+        "atuinVersion": {
+            "type": "string",
+            "proposals": [
+                "latest"
+            ],
+            "default": "latest",
+            "description": "Version of Atuin to install (for instance '18.23.0'), or 'latest'. Only used when installAtuin is true."
         }
     },
     "mounts": [
