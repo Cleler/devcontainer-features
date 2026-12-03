@@ -6,13 +6,6 @@
     "documentationURL": "https://github.com/Cleler/devcontainer-features/tree/main/src/claude-code",
     "licenseURL": "https://github.com/Cleler/devcontainer-features/blob/main/LICENSE",
     "options": {},
-    "customizations": {
-        "vscode": {
-            "extensions": [
-                "anthropic.claude-code"
-            ]
-        }
-    },
     "dependsOn": {
         "ghcr.io/Cleler/devcontainer-features/node:1": {}
     }
