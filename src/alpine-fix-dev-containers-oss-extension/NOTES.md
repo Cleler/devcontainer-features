@@ -45,3 +45,5 @@ Alpine (the fix) and any other distribution (nothing happens).
 |---------|-------|
 | 1.0.1 | A stub stands for `node` until the musl server is installed, so the first start of the server no longer fails |
 | 1.0.0 | Initial version |
+
+| 1.0.2 | Make alpine-fix work on a bare Alpine image, use alpine:latest for the devcontainer of the repository ([fe4e370](https://github.com/Cleler/devcontainer-features/commit/fe4e3701a9a4956288d1275dc661baa6c7991f63)) |

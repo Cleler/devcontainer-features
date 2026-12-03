@@ -1,7 +1,7 @@
 {
     "name": "Alpine fix for the s-h-a-d-o-w.dev-containers-oss extension",
     "id": "alpine-fix-dev-containers-oss-extension",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "Makes the VSCodium server installed by the s-h-a-d-o-w.dev-containers-oss extension work in an Alpine container, by replacing its glibc build with the musl one. Does nothing on other distributions",
     "documentationURL": "https://github.com/Cleler/devcontainer-features/tree/main/src/alpine-fix-dev-containers-oss-extension",
     "licenseURL": "https://github.com/Cleler/devcontainer-features/blob/main/LICENSE",

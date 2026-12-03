@@ -126,6 +126,7 @@ Ubuntu 26.04 LTS (Resolute) now has moby-cli packages available, so the feature 
 
 | Version | Notes |
 | ------- | ----- |
+| 1.0.1 | Make alpine-fix work on a bare Alpine image, use alpine:latest for the devcontainer of the repository ([fe4e370](https://github.com/Cleler/devcontainer-features/commit/fe4e3701a9a4956288d1275dc661baa6c7991f63)) |
 | 1.0.0 | Initial version: the official `docker-outside-of-docker` feature, with Alpine (apk) support |
 
 ## Source

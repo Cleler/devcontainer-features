@@ -1,7 +1,7 @@
 {
     "name": "Docker (docker-outside-of-docker)",
     "id": "docker-outside-of-docker",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Re-use the host docker socket, adding the Docker CLI to a container (Accept Alpine linux package manager). Feature invokes a script to enable using a forwarded Docker socket within a container to run Docker commands.",
     "documentationURL": "https://github.com/Cleler/devcontainer-features/tree/main/src/docker-outside-of-docker",
     "licenseURL": "https://github.com/Cleler/devcontainer-features/blob/main/LICENSE",
