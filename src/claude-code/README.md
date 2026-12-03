@@ -31,11 +31,12 @@ and yours would both be installed. Declaring `node:1` with no option, as `claude
 The script installs the packages of the optional [firewall](#optional-network-firewall) (`iptables`, `ipset`, `jq`, `curl`...) and its script, checks that `node` and `npm` are there, then installs `@anthropic-ai/claude-code` globally with npm.
 
 It is a copy of the official [`claude-code`](https://github.com/anthropics/devcontainer-features/tree/main/src/claude-code)
-feature with three changes: it depends on the [`node`](../node) feature of this repository (`dependsOn`) instead of
+feature with four changes: it depends on the [`node`](../node) feature of this repository (`dependsOn`) instead of
 ordering itself after the official one (`installsAfter`), it no longer installs Node.js itself (the apt, apk, dnf
 and yum code of the official `install.sh` is removed: `node` handles those distributions), and it no longer
 installs the VS Code extension `anthropic.claude-code` (the `customizations` of the official feature are removed): the
-[`claude`](../claude) feature installs it.
+[`claude`](../claude) feature installs it, and its `install.sh` is a bash script (`#!/bin/bash`) instead of sh, as the other features of this
+repository.
 
 Why: the official feature only runs after the official `node` feature. With another `node` feature, nothing orders
 the installation, and `claude-code` can run before Node.js is there (its own best-effort installation of Node.js

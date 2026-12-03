@@ -43,6 +43,9 @@ MODIFIED one ends its `NOTES.md` with a `## Source` section linking the official
 official version (see "Official versions").
 
 **install.sh:** `bash` shebang · root check · package manager detection (`apt`, `dnf`/`yum`/`microdnf`, `apk`) · idempotent.
+Two features keep `sh`: `alpine-fix-dev-containers-oss-extension`, which runs first and installs bash itself (a bare Alpine image has none), and
+`common`, a short `sh` wrapper that installs bash on Alpine then `exec`s `main.sh` with bash, as `common-utils` does (so its options are still
+read in bash).
 
 ## Two ways to add a feature
 

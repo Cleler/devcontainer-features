@@ -1,4 +1,5 @@
-#!/bin/sh
+#!/bin/bash
+# Differs from the official feature: bash instead of sh, as the other features of this repository, so that a BASH_ENV hook applies to it.
 set -eu
 
 # Function to detect the package manager and OS type
