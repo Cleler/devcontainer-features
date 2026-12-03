@@ -27,7 +27,7 @@ utils/internal-dependencies/graph/   # the dependency graph as an Excalidraw dra
 | `common` | `shell-history`, `common-utils` (official), `git` (official) | Base of a development container: user `vscode` with sudo (`common-utils`), git, Oh My Bash!, shell history |
 | `docker-outside-of-docker` | — | Docker CLI (Buildx, Compose) using the host's Docker socket |
 | `github-cli` | — | GitHub CLI (`gh`), its extensions and its authentication (a token file of the host, mounted) |
-| `github-dev` | `github-cli` | GitHub CLI with a token shared between devcontainers, and the GitHub extensions of the editor |
+| `github-dev` | `github-cli` | The GitHub extensions of the editor (Pull Requests, Actions), with the GitHub CLI of `github-cli` |
 | `node` | — | Node.js via nvm, yarn, pnpm |
 | `shell-history` | — | Shell history (bash, zsh) kept across rebuilds, one per project (named volume `shell-history-<folder>-<devcontainerId>`), with Atuin |
 | `alpine-fix-dev-containers-oss-extension` | — | Replaces the glibc VSCodium server of the dev-containers-oss extension with the musl one on Alpine (a background watcher started by `postStartCommand`); does nothing elsewhere |

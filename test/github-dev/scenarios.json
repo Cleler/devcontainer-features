@@ -4,11 +4,5 @@
         "features": {
             "github-dev": {}
         }
-    },
-    "hosts_mount": {
-        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-        "features": {
-            "github-dev": {}
-        }
     }
 }
