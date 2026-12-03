@@ -35,7 +35,7 @@ The feature only brings other features together (`dependsOn`), and adds Oh My Ba
   With `installOhMyBashConfig` set to `false` only the clone is done: your `.bashrc` is left alone and does not load Oh My Bash! by itself.
   The block of `shell-history` is added to the `.bashrc` when the container is created, after this one.
 
-To use another version of one of these features, or other options for them, declare it yourself in your `devcontainer.json`: your options win over the ones of `dependsOn`.
+The options of `common-utils` and `git` are the ones set by this feature. Declaring one of them yourself with other options would install a second copy with those options (the options are part of the identity of a feature; the same options are harmless). If you need other options, do not use `common`: declare the features you need yourself.
 
 The files follow the structure of `common-utils`: `install.sh` (makes sure `bash` is there, then runs `main.sh`), `main.sh` (the work) and `scripts/` (what is installed:
 the `devcontainers` theme). There is no `bin/`, as no command is installed.

@@ -45,9 +45,9 @@ directory, so every other devcontainer is already authenticated.
 ## How it works
 
 - Claude Code itself comes from the [`claude-code`](../claude-code) feature (declared in `dependsOn`), which installs
-  Node.js first with the [`node`](../node) feature. The `anthropic.claude-code` VS Code extension is installed too.
-  To choose the Node.js version, declare the `node` feature yourself in your `devcontainer.json`
-  (`ghcr.io/Cleler/devcontainer-features/node:1`).
+  Node.js first with the [`node`](../node) feature, in its default version (declaring `node` with other options would
+  install a second Node.js, as the options are part of the identity of a feature). This feature installs the
+  `anthropic.claude-code` VS Code extension.
 - The host directory `~/.claude/devcontainer` is bind-mounted on `/home/vscode/.claude` and used as
   `CLAUDE_CONFIG_DIR`. It is shared by every devcontainer using this feature, so settings, history and
   authentication persist from one container to another. It is independent from the host's own `~/.claude`.

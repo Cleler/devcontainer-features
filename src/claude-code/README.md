@@ -22,15 +22,9 @@ Installs the Claude Code CLI globally, after the node feature of this repository
 ## Requirements
 
 This feature requires Node.js and npm. They are installed by the `node` feature of this repository, declared in
-`dependsOn`: there is nothing to add. To choose the Node.js version, declare the `node` feature yourself in
-your `devcontainer.json`:
-
-```json
-"features": {
-    "ghcr.io/Cleler/devcontainer-features/node:1": { "version": "22" },
-    "ghcr.io/Cleler/devcontainer-features/claude-code:1": {}
-}
-```
+`dependsOn`: there is nothing to add. The version of Node.js is the default one of the `node` feature. Do not declare `node`
+yourself with other options to change it: the options are part of the identity of a feature, so the `node` of `dependsOn`
+and yours would both be installed. Declaring `node:1` with no option, as `claude-code` does, is harmless.
 
 ## How it works
 
