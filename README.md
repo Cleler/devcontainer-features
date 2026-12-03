@@ -68,7 +68,7 @@ The GitHub CLI (`gh`), with its extensions, authenticated with a token file of t
 
 ### github-dev
 
-The GitHub CLI (via `github-cli`) and the GitHub extensions of the editor (Pull Requests & Issues, GitHub Actions), with a token shared between your devcontainers.
+The GitHub extensions of the editor (Pull Requests & Issues, GitHub Actions), with the GitHub CLI of `github-cli`.
 
 [📖 Documentation](./src/github-dev/README.md)
 
@@ -110,7 +110,7 @@ Each feature documents its options and its requirements in its own README.
 | [common](./src/common) | Base of a development container: user `vscode` with sudo, git, Oh My Bash!, shell history | `shell-history`, `common-utils` (official), `git` (official) | [README](./src/common/README.md) |
 | [docker-outside-of-docker](./src/docker-outside-of-docker) | Docker CLI (Buildx, Compose) using the host's Docker socket | — | [README](./src/docker-outside-of-docker/README.md) |
 | [github-cli](./src/github-cli) | GitHub CLI (`gh`), its extensions and its authentication (a token file of the host, mounted) | — | [README](./src/github-cli/README.md) |
-| [github-dev](./src/github-dev) | GitHub CLI with a token shared between devcontainers, and the GitHub extensions of the editor | `github-cli` | [README](./src/github-dev/README.md) |
+| [github-dev](./src/github-dev) | The GitHub extensions of the editor (Pull Requests, Actions), with the GitHub CLI of `github-cli` | `github-cli` | [README](./src/github-dev/README.md) |
 | [node](./src/node) | Node.js via nvm, yarn, pnpm | — | [README](./src/node/README.md) |
 | [shell-history](./src/shell-history) | Shell history (bash, zsh) kept across rebuilds, one per project, with Atuin | — | [README](./src/shell-history/README.md) |
 

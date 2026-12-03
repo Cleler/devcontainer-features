@@ -1,7 +1,7 @@
 
 # GitHub Dev (github-dev)
 
-GitHub CLI (gh) with a token shared between devcontainers, and the GitHub extensions of the editor (Pull Requests & Issues, GitHub Actions).
+The GitHub extensions of the editor (Pull Requests & Issues, GitHub Actions), with the GitHub CLI of the github-cli feature.
 
 ## Example Usage
 
@@ -22,44 +22,21 @@ GitHub CLI (gh) with a token shared between devcontainers, and the GitHub extens
 
 ## Requirements
 
-> [!WARNING]
-> This feature expects a **non-root user named `vscode`, with `sudo`** (its paths are `/home/vscode/...`). The Dev Containers
-> base images (`mcr.microsoft.com/devcontainers/base:*`) have it, and so does the [`common`](../common) feature of this repository, which creates it.
-
-The host file must exist before the container is created (Docker refuses to bind-mount a missing path, and a Feature cannot
-create it for you). It holds the token of the devcontainers, created without touching your own `gh` configuration (a classic token
-with the `repo` scope gives access to all your repositories):
-
-```bash
-mkdir -p ~/.config/gh
-GH_CONFIG_DIR="$(mktemp -d)" bash -c '
-  gh auth login --hostname github.com --git-protocol ssh --insecure-storage --with-token &&
-  cp "$GH_CONFIG_DIR/hosts.yml" ~/.config/gh/hosts-devcontainer.yml' < token.txt
-chmod 600 ~/.config/gh/hosts-devcontainer.yml
-```
-
-(or `touch ~/.config/gh/hosts-devcontainer.yml` to start without a token, `GH_TOKEN` still works).
-
-Depends on the [github-cli](../github-cli) feature of this repository, which installs `gh` (and supports Alpine), in its
-default version and without extensions of `gh`. Do not declare `github-cli` yourself with other options (a version, extensions)
-to change that: the options are part of the identity of a feature, so the `github-cli` of `dependsOn` and yours would both be
-installed.
+Nothing of its own. It depends on the [github-cli](../github-cli) feature of this repository, which installs `gh` and authenticates it with a token
+file of the host: see its Requirements (the host file `~/.config/gh/hosts-devcontainer.yml` must exist, and the user is `vscode`). Do not declare
+`github-cli` yourself with other options (a version, extensions) to change the `gh` of this feature: the options are part of the identity of a feature,
+so the `github-cli` of `dependsOn` and yours would both be installed.
 
 ## How it works
 
-- `gh` comes from `github-cli`, installed first (`dependsOn`).
-- `~/.config/gh/hosts-devcontainer.yml` of the host is bind-mounted on `/home/vscode/.config/gh/hosts.yml`. It is shared by every devcontainer
-  using this feature and independent from the host's own `gh` (whose token is in the system keyring, not in `hosts.yml`). The
-  token is in it in plain text (`--insecure-storage`): keep it `chmod 600`, and revoke it on GitHub if it leaks.
-  As the file is bind-mounted, `gh` can't replace it (a rename over a mount fails): modify it from the host.
-- `gh` also reads a `GH_TOKEN` (or `GITHUB_TOKEN`) of the environment by itself, which takes precedence over the file.
-- The editor extensions `github.vscode-pull-request-github` and `github.vscode-github-actions` are installed. Both exist on
-  [Open VSX](https://open-vsx.org), so they also install in VSCodium.
+The feature brings the two extensions of the editor, `github.vscode-pull-request-github` and `github.vscode-github-actions`. Both exist on
+[Open VSX](https://open-vsx.org), so they also install in VSCodium. The CLI (`gh`) and its authentication are the business of `github-cli`.
 
-### SSH agent
+## Authentication of the extensions
 
-The SSH agent of the host (forwarded by Dev Containers through `SSH_AUTH_SOCK`) is used by `git` for `push`, `pull` and `clone`
-over SSH. The GitHub API (pull requests, issues, Actions) does not accept an SSH key: `gh` needs a token for it.
+The two extensions use the GitHub sign-in of the editor, not the token of `gh`. **Sign in once on each of the two extensions** (each has its own
+session): the editor keeps the sessions on your machine, so the sign-in holds across the rebuilds and across the different devcontainers of the same
+machine (checked with VSCodium and the dev-containers-oss extension).
 
 ## Supported distributions
 
