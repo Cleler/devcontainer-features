@@ -1,7 +1,7 @@
 {
     "name": "GitHub Dev",
     "id": "github-dev",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "The GitHub extensions of the editor (Pull Requests & Issues, GitHub Actions), with the GitHub CLI of the github-cli feature.",
     "documentationURL": "https://github.com/Cleler/devcontainer-features/tree/main/src/github-dev",
     "licenseURL": "https://github.com/Cleler/devcontainer-features/blob/main/LICENSE",
