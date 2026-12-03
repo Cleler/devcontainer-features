@@ -2,6 +2,10 @@
 
 None: the feature creates the user it needs. `install.sh` installs `bash` on Alpine if it is missing, as `common-utils` does.
 
+The `install.sh` stays a short `sh` script (on a bare Alpine image there is no bash yet when it runs): it then runs `main.sh` with bash (`exec /bin/bash`), as
+`common-utils` does. The options are read in `main.sh`, so they are evaluated in bash at the end, like those of `common-utils`: **the options of `common` can be overridden
+when it is a dependency**, by anything that forces the options of a feature in the bash scripts of an installation.
+
 ## How it works
 
 The feature only brings other features together (`dependsOn`), and adds Oh My Bash!:
