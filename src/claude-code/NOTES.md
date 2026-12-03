@@ -51,6 +51,7 @@ the installation of all the packages of the firewall failed on Alpine because of
 
 | Version | Notes |
 | ------- | ----- |
+| 1.1.3 | Install the packages of the firewall of claude-code on Alpine ([c25b973](https://github.com/Cleler/devcontainer-features/commit/c25b97307313a2cae960242f52fe4bb4b786c33e)) |
 | 1.1.2 | claude-code no longer installs the VS Code extension ([cbb40d2](https://github.com/Cleler/devcontainer-features/commit/cbb40d243f70210155aed06d707553cf401655fc)) |
 | 1.1.1 | Skip the domains of the firewall that don't resolve ([32c09ce](https://github.com/Cleler/devcontainer-features/commit/32c09ce0cd8e622fa46b07022837d0b151c8b279))<br>Add the optional network firewall of the official claude-code 1.0.5 ([6a705a7](https://github.com/Cleler/devcontainer-features/commit/6a705a7e2e01e7435de97129c236ccd6082f803e)) |
 | 1.1.0 | Add docker-outside-of-docker, and bump the other features to 1.1.0 |
