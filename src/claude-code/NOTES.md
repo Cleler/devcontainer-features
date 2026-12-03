@@ -18,9 +18,11 @@ your `devcontainer.json`:
 The script installs the packages of the optional [firewall](#optional-network-firewall) (`iptables`, `ipset`, `jq`, `curl`...) and its script, checks that `node` and `npm` are there, then installs `@anthropic-ai/claude-code` globally with npm.
 
 It is a copy of the official [`claude-code`](https://github.com/anthropics/devcontainer-features/tree/main/src/claude-code)
-feature with two changes: it depends on the [`node`](../node) feature of this repository (`dependsOn`) instead of
-ordering itself after the official one (`installsAfter`), and it no longer installs Node.js itself (the apt, apk, dnf
-and yum code of the official `install.sh` is removed: `node` handles those distributions).
+feature with three changes: it depends on the [`node`](../node) feature of this repository (`dependsOn`) instead of
+ordering itself after the official one (`installsAfter`), it no longer installs Node.js itself (the apt, apk, dnf
+and yum code of the official `install.sh` is removed: `node` handles those distributions), and it no longer
+installs the VS Code extension `anthropic.claude-code` (the `customizations` of the official feature are removed): the
+[`claude`](../claude) feature installs it.
 
 Why: the official feature only runs after the official `node` feature. With another `node` feature, nothing orders
 the installation, and `claude-code` can run before Node.js is there (its own best-effort installation of Node.js
