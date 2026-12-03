@@ -77,6 +77,7 @@ For ready-made skills and agents aimed at devcontainers, see the
 
 | Version | Notes |
 | ------- | ----- |
+| 1.1.1 | Run the install scripts of claude, claude-code and claude-plugin-devcontainer in bash ([0e5aa7e](https://github.com/Cleler/devcontainer-features/commit/0e5aa7e6c63012712e064c7713e7d4f4f6844784)) |
 | 1.1.0 | Add docker-outside-of-docker, and bump the other features to 1.1.0 |
 | 1.0.1 | Depends on this repository's `claude-code` (and so its `node`) instead of the official ones |
 | 1.0.0 | Initial version |

@@ -86,6 +86,7 @@ The workflows say so, never write secrets in `.devcontainer/` and never run git 
 
 | Version | Notes |
 | ------- | ----- |
+| 1.1.1 | Run the install scripts of claude, claude-code and claude-plugin-devcontainer in bash ([0e5aa7e](https://github.com/Cleler/devcontainer-features/commit/0e5aa7e6c63012712e064c7713e7d4f4f6844784)) |
 | 1.1.0 | Add docker-outside-of-docker, and bump the other features to 1.1.0 |
 | 1.0.1 | No functional change (the keys of `devcontainer-feature.json` are ordered like the generator's) |
 | 1.0.0 | Initial version |
