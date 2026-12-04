@@ -25,6 +25,9 @@
         "ghcr.io/Cleler/devcontainer-features/claude:1": {},
         "ghcr.io/Cleler/devcontainer-features/github-dev:1": {}, 
         
+        // Start Gortex container and linked it into claude (Graph codebase)
+        "ghcr.io/Cleler/devcontainer-features/claude-gortex:1": {}, 
+        
         // For devcontainers cli installation via npm
         "ghcr.io/Cleler/devcontainer-features/node:1": {}, 
         

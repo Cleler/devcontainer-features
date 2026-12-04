@@ -242,3 +242,18 @@ workflow writes it with the full GitHub URL: restore the URL form before committ
   decides. Merge commits, no squash. Commit only when asked.
 - **Tests that must fail** (to check that a check turns red) go in a PR that is closed without merging, never on `main`.
 - **License:** MIT, no header in the files.
+
+<!-- gortex:communities:start -->
+## Community Skills
+
+| Area | Description | Explore |
+|------|-------------|---------|
+| 1 Dirs Run | 20 symbols | `analyze(operation:"communities", id:"community-1")` |
+| 1 Dirs Main | 13 symbols | `analyze(operation:"communities", id:"community-3")` |
+| Docker Outside Of Docker | 8 symbols | `analyze(operation:"communities", id:"community-6")` |
+| Github Cli Find Prev Version From Git Tags Install | 8 symbols | `analyze(operation:"communities", id:"community-7")` |
+| 1 Dirs Jmerge | 7 symbols | `analyze(operation:"communities", id:"community-2")` |
+| Claude Code | 7 symbols | `analyze(operation:"communities", id:"community-5")` |
+| Scripts Official Versions | 4 symbols | `analyze(operation:"communities", id:"community-0")` |
+
+<!-- gortex:communities:end -->
