@@ -78,7 +78,20 @@ esac
 
 case "$state" in
     true) ;;
-    false) log "starting $container"; docker start "$container" >/dev/null ;;
+    false)
+        log "starting $container"
+        if ! docker start "$container" >/dev/null 2>&1; then
+            # typically a project folder that is gone from the host: start again with this project only
+            log "could not start $container (a mounted folder is gone?): recreating it with this project only"
+            docker rm -f "$container" >/dev/null
+            known=$entry
+            state=missing
+        fi
+        ;;
+esac
+
+case "$state" in
+    true|false) ;;
     *)
         log "creating $container"
         mount_args=()

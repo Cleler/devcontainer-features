@@ -59,8 +59,11 @@ the option, remove the container and start a devcontainer.
 
 - Two projects with the same path in their devcontainer (`/workspaces/app` twice, from two places on the host) can't
   both be served: the second one gets a warning and is left alone.
-- The daemon runs with the uid of the first devcontainer user that started it: devcontainers of other host users (other
-  uids) can't share it.
+- The daemon runs with the uid/gid of the devcontainer user that created it (the same for all your devcontainers, since
+  Dev Containers aligns `vscode` with the host user): a devcontainer with another uid can't write in what the others made.
+- With no devcontainer running, the daemon keeps running (small: about 12 MiB idle) and waits; Docker restarts it with
+  the host. If a project folder is deleted from the host, Docker may recreate it empty on a restart, and the daemon
+  keeps a stale entry until `gortex untrack`.
 - The daemon sees the folder of **each** project mounted in it (read-write), not only the one of the current devcontainer.
 - Two devcontainers starting for the first time at the same moment may race: start the second one again.
 - Gortex watches the files of the workspace through the bind mount: on Docker Desktop (Windows/macOS), file events may
