@@ -18,7 +18,8 @@ Gortex (code knowledge graph, MCP server) for Claude Code (CLI and VS Code exten
 | version | Gortex release to run in the daemon container ('latest' or a tag such as v0.64.12). | string | latest |
 | autoInit | Run 'gortex init' in the project when its .mcp.json does not declare gortex yet (writes .mcp.json, .claude/settings*.json, skills, AGENTS.md and CLAUDE.md). | boolean | true |
 | agents | Agents configured by 'gortex init' (comma-separated, as the --agents flag of Gortex). | string | claude-code |
-| hookMode | Posture of the Claude Code hooks: 'deny' redirects Grep/Glob/Read of indexed source to Gortex, 'enrich' never denies and appends graph context after the tool. | string | deny |
+| hookMode | Posture of the Claude Code hooks: 'deny' redirects Grep/Glob/Read of indexed source to Gortex, 'enrich' never denies and appends graph context after the tool. Applies to 'gortex init' only: with the plugin (option 'plugin'), the hooks are the ones of the plugin. | string | deny |
+| plugin | Wire Claude Code with the Gortex plugin (claude plugin install gortex@gortex: MCP server, skills, sub-agents and hooks, in the shared Claude Code config) instead of 'gortex init' in each project. 'gortex init' then only configures the other agents of 'agents'. | boolean | true |
 
 # Gortex for Claude Code
 
@@ -58,12 +59,27 @@ At each start of the devcontainer (`postStartCommand`, from the workspace folder
    already served** (they are kept in its label `claude-gortex.mounts`): the sessions of the other devcontainers are cut
    for a few seconds. The index and the config are in the volume, so nothing is lost;
 4. tracks the workspace in the daemon (`gortex track`, which records it in the global `config.yaml`);
-5. if `.mcp.json` does not declare gortex yet (`autoInit`), runs `gortex init --yes --agents=claude-code`: it writes
-   `.mcp.json`, `.claude/settings.json`, `.claude/settings.local.json` (hooks), the generated skills, `AGENTS.md` and
-   `CLAUDE.md`. It never touches a project that already declares gortex;
-6. approves the server in `.claude/settings.local.json` (`enabledMcpjsonServers`), so Claude Code does not ask.
+5. wires Claude Code with **the Gortex plugin** (`plugin`, on by default): `claude plugin marketplace add
+   gortexhq/claude-plugin` then `claude plugin install gortex@gortex`, once (both are idempotent, and a failure only
+   logs a warning). The plugin brings the MCP server, the 21 skills (`/gortex:explore`, `/gortex:impact`…), the two
+   sub-agents (`gortex-search`, `gortex-impact`) and the hooks, in the Claude Code config (`CLAUDE_CONFIG_DIR`, shared
+   by your devcontainers): nothing is written in the project;
+6. if the other agents of `agents` are to be configured (`autoInit`), runs `gortex init --yes --agents=<them>
+   --agents-skip claude-code` when `.mcp.json` does not declare gortex yet. Claude Code is skipped so that it is not
+   registered twice (by the plugin and by `init`). With `agents` set to its default (`claude-code`) there is nothing left
+   to do and `init` does not run.
 
-Everything Gortex generates calls `gortex` (`gortex mcp` in `.mcp.json`, `/usr/local/bin/gortex hook` in the hooks): the
+With `plugin: false`, steps 5 and 6 are replaced by the former behavior: `gortex init --yes --agents=<agents>` writes in
+the project `.mcp.json`, `.claude/settings.json`, `.claude/settings.local.json` (hooks), the generated skills,
+`AGENTS.md` and `CLAUDE.md` (it never touches a project that already declares gortex), and the server is approved in
+`.claude/settings.local.json` (`enabledMcpjsonServers`), so Claude Code does not ask.
+
+A project initialized by an earlier version of this feature (or by hand) already has its own `.mcp.json` and hooks: with
+the plugin they would be registered twice. Remove the `gortex` server of its `.mcp.json` and the `gortex hook` entries
+of its `.claude/settings.local.json`, or set `plugin: false`. The tools of the plugin are named
+`mcp__plugin_gortex_gortex__*` (`mcp__gortex__*` for a `.mcp.json` server): adapt the permissions of the project.
+
+Everything Gortex generates calls `gortex` (`gortex mcp` in the MCP config, `gortex hook` in the hooks): the
 `gortex` command of the devcontainer is a shim running `docker exec -i -w <folder> gortex gortex …` (stdin and
 the terminal are forwarded). So the MCP server and the hooks work unchanged for the CLI and for the extension, and the
 other `gortex` commands (`gortex status`, `gortex query`…) work in the terminal. The files written in the project are
@@ -91,7 +107,11 @@ the option, remove the container and start a devcontainer.
 - Gortex watches the files of the workspace through the bind mount: on Docker Desktop (Windows/macOS), file events may
   be late.
 - The hook (`deny` by default, the Gortex default) redirects the `Grep`, `Glob` and `Read` of Claude Code on indexed
-  source to Gortex; use `hookMode: enrich` for a milder posture.
+  source to Gortex; it does not stop a `cat` or a `head` run through `Bash`. `hookMode: enrich` is a milder posture, but
+  it only applies to `gortex init` (`plugin: false`): the hooks of the plugin have the default posture.
+- The plugin is installed at user level, in the Claude Code config shared by your devcontainers, and its hooks run
+  `gortex`: in a devcontainer without this feature they do nothing (the plugin stops silently when `gortex` is missing).
+  The version of the plugin follows its marketplace, not the `version` option.
 - The version `latest` is resolved when the image is built: it is not refreshed afterwards (pin a version to control it).
 - GitHub Codespaces has no access to a host Docker: the feature does nothing useful there.
 
@@ -104,6 +124,7 @@ recommended). The daemon container is Alpine, on `amd64` or `arm64`.
 
 | Version | Notes |
 | ------- | ----- |
+| 1.1.0 | Wire Claude Code with the Gortex plugin by default (new option `plugin`) |
 | 1.0.0 | Initial version |
 
 

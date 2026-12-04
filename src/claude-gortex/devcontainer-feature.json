@@ -1,7 +1,7 @@
 {
     "name": "Claude Gortex",
     "id": "claude-gortex",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Gortex (code knowledge graph, MCP server) for Claude Code (CLI and VS Code extension): the daemon runs in its own container on the host's Docker, the project is wired to Claude Code automatically",
     "documentationURL": "https://github.com/Cleler/devcontainer-features/tree/main/src/claude-gortex",
     "licenseURL": "https://github.com/Cleler/devcontainer-features/blob/main/LICENSE",
@@ -32,7 +32,12 @@
                 "enrich"
             ],
             "default": "deny",
-            "description": "Posture of the Claude Code hooks: 'deny' redirects Grep/Glob/Read of indexed source to Gortex, 'enrich' never denies and appends graph context after the tool."
+            "description": "Posture of the Claude Code hooks: 'deny' redirects Grep/Glob/Read of indexed source to Gortex, 'enrich' never denies and appends graph context after the tool. Applies to 'gortex init' only: with the plugin (option 'plugin'), the hooks are the ones of the plugin."
+        },
+        "plugin": {
+            "type": "boolean",
+            "default": true,
+            "description": "Wire Claude Code with the Gortex plugin (claude plugin install gortex@gortex: MCP server, skills, sub-agents and hooks, in the shared Claude Code config) instead of 'gortex init' in each project. 'gortex init' then only configures the other agents of 'agents'."
         }
     },
     "dependsOn": {

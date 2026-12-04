@@ -122,9 +122,29 @@ gx() { docker exec -w "$workdir" "$container" gortex "$@"; }
 
 gx track "$workdir" >&2 || log "gortex track failed"
 
-if [ "$AUTO_INIT" = true ] && ! grep -qs '"gortex"' "$workdir/.mcp.json"; then
+# Claude Code is wired by the Gortex plugin (MCP server, hooks, skills and sub-agents, in the Claude Code config shared by
+# all the devcontainers): its marketplace and the plugin are added once, both commands are idempotent. The plugin runs
+# 'gortex', which is the shim of this devcontainer.
+init_agents=$(printf '%s' "$AGENTS" | tr -d ' ')
+init_args=()
+if [ "$PLUGIN" = true ]; then
+    if command -v claude >/dev/null; then
+        if ! claude plugin list 2>/dev/null | grep -q 'gortex@gortex'; then
+            log "installing the Gortex plugin of Claude Code"
+            { claude plugin marketplace add gortexhq/claude-plugin && claude plugin install gortex@gortex; } >&2 \
+                || log "the installation of the Gortex plugin failed"
+        fi
+    else
+        log "claude not found: the Gortex plugin is not installed"
+    fi
+    # 'gortex init' must not wire Claude Code too: everything would be registered twice
+    init_agents=$(printf '%s' "$init_agents" | tr ',' '\n' | grep -vx 'claude-code' | paste -sd, - || true)
+    init_args=(--agents-skip claude-code)
+fi
+
+if [ "$AUTO_INIT" = true ] && [ -n "$init_agents" ] && ! grep -qs '"gortex"' "$workdir/.mcp.json"; then
     log "gortex init in $workdir"
-    gx init --yes --agents="$AGENTS" --hook-mode="$HOOK_MODE" >&2 || log "gortex init failed"
+    gx init --yes --agents="$init_agents" "${init_args[@]}" --hook-mode="$HOOK_MODE" >&2 || log "gortex init failed"
 fi
 
 # Claude Code asks to approve the servers of a project's .mcp.json: approve gortex ourselves.
