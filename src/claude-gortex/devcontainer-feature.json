@@ -1,7 +1,7 @@
 {
     "name": "Claude Gortex",
     "id": "claude-gortex",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "Gortex (code knowledge graph, MCP server) for Claude Code (CLI and VS Code extension): the daemon runs in its own container on the host's Docker, the project is wired to Claude Code automatically",
     "documentationURL": "https://github.com/Cleler/devcontainer-features/tree/main/src/claude-gortex",
     "licenseURL": "https://github.com/Cleler/devcontainer-features/blob/main/LICENSE",
@@ -38,6 +38,21 @@
             "type": "boolean",
             "default": true,
             "description": "Wire Claude Code with the Gortex plugin (claude plugin install gortex@gortex: MCP server, skills, sub-agents and hooks, in the shared Claude Code config) instead of 'gortex init' in each project. 'gortex init' then only configures the other agents of 'agents'."
+        },
+        "instructionsProfile": {
+            "type": "string",
+            "proposals": [
+                "full",
+                "core",
+                "localization"
+            ],
+            "default": "full",
+            "description": "Instruction profile of Gortex ('gortex instructions switch'): the guidance and the tools served to the agents ('full': the whole dev-cycle surface, eager). It is global to the daemon, so shared by all the devcontainers; it is switched at the start of the devcontainer when it is not the active one, and applies to the new Claude Code sessions. Empty leaves it as it is."
+        },
+        "rules": {
+            "type": "boolean",
+            "default": true,
+            "description": "Write .claude/rules/gortex.md in the project, telling Claude Code to go through Gortex whenever it can serve the step. A file that already exists is never touched."
         }
     },
     "dependsOn": {

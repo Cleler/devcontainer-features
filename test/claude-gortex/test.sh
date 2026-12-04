@@ -14,7 +14,8 @@ check "gortex shim installed" test -x /usr/local/bin/gortex
 check "gortex shim is bash" bash -c "head -1 /usr/local/bin/gortex | grep -q bash"
 check "start script installed" test -x /usr/local/share/claude-gortex/start.sh
 check "Dockerfile of the daemon installed" grep -q "zzet/gortex" /usr/local/share/claude-gortex/Dockerfile
-check "default options" bash -c ". /usr/local/share/claude-gortex/options.env && [ \"\$VERSION\" = latest ] && [ \"\$AUTO_INIT\" = true ] && [ \"\$AGENTS\" = claude-code ] && [ \"\$HOOK_MODE\" = deny ] && [ \"\$PLUGIN\" = true ]"
+check "default options" bash -c ". /usr/local/share/claude-gortex/options.env && [ \"\$VERSION\" = latest ] && [ \"\$AUTO_INIT\" = true ] && [ \"\$AGENTS\" = claude-code ] && [ \"\$HOOK_MODE\" = deny ] && [ \"\$PLUGIN\" = true ] && [ \"\$INSTRUCTIONS_PROFILE\" = full ] && [ \"\$RULES\" = true ]"
+check "rules file installed" test -s /usr/local/share/claude-gortex/rules.md
 check "Gortex itself is not installed in the devcontainer" bash -c "! find / -xdev -type f -name 'gortex*' -size +10M 2>/dev/null | grep -q ."
 
 reportResults

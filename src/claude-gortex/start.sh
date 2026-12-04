@@ -122,6 +122,24 @@ gx() { docker exec -w "$workdir" "$container" gortex "$@"; }
 
 gx track "$workdir" >&2 || log "gortex track failed"
 
+# The instruction profile of Gortex (the guidance and the tools served to the agents) is global to the daemon: it is
+# switched only when it is not the active one (marked '*' in the list). It applies to the new sessions.
+if [ -n "$INSTRUCTIONS_PROFILE" ]; then
+    # (the list is written on stderr)
+    profiles=$(gx instructions list 2>&1 || true)
+    if ! grep -q "^\* *$INSTRUCTIONS_PROFILE " <<<"$profiles"; then
+        log "switching the instruction profile of Gortex to $INSTRUCTIONS_PROFILE"
+        gx instructions switch "$INSTRUCTIONS_PROFILE" >&2 || log "the switch of the instruction profile failed"
+    fi
+fi
+
+# The rule that tells Claude Code to go through Gortex whenever it can: written once, a file that exists is never touched.
+rules_file=$workdir/.claude/rules/gortex.md
+if [ "$RULES" = true ] && [ ! -e "$rules_file" ]; then
+    { mkdir -p "$(dirname "$rules_file")" && install -m 644 "$SHARE/rules.md" "$rules_file"; } \
+        && log "wrote $rules_file" || log "could not write $rules_file"
+fi
+
 # Claude Code is wired by the Gortex plugin (MCP server, hooks, skills and sub-agents, in the Claude Code config shared by
 # all the devcontainers): its marketplace and the plugin are added once, both commands are idempotent. The plugin runs
 # 'gortex', which is the shim of this devcontainer.

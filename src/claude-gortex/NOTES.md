@@ -44,7 +44,14 @@ At each start of the devcontainer (`postStartCommand`, from the workspace folder
 6. if the other agents of `agents` are to be configured (`autoInit`), runs `gortex init --yes --agents=<them>
    --agents-skip claude-code` when `.mcp.json` does not declare gortex yet. Claude Code is skipped so that it is not
    registered twice (by the plugin and by `init`). With `agents` set to its default (`claude-code`) there is nothing left
-   to do and `init` does not run.
+   to do and `init` does not run;
+7. switches the **instruction profile** of Gortex to `instructionsProfile` (`full` by default) with `gortex instructions
+   switch`, unless it is already the active one (marked `*` in `gortex instructions list`). The profile sets the guidance
+   and the tools that Gortex serves to the agents; `full` serves the whole dev-cycle surface eagerly. It applies to the
+   **new** Claude Code sessions. Empty leaves the profile as it is;
+8. writes `.claude/rules/gortex.md` in the project (`rules`, on by default), a rule telling Claude Code to go through
+   Gortex whenever it can serve the step (the Gortex tools instead of `Read`, `Grep`, `Glob` or a shell `grep`, `cat`,
+   `head`, `sed -n`…). A file that already exists is never touched: edit it, or delete it to have it written again.
 
 With `plugin: false`, steps 5 and 6 are replaced by the former behavior: `gortex init --yes --agents=<agents>` writes in
 the project `.mcp.json`, `.claude/settings.json`, `.claude/settings.local.json` (hooks), the generated skills,
@@ -89,6 +96,14 @@ the option, remove the container and start a devcontainer.
 - The plugin is installed at user level, in the Claude Code config shared by your devcontainers, and its hooks run
   `gortex`: in a devcontainer without this feature they do nothing (the plugin stops silently when `gortex` is missing).
   The version of the plugin follows its marketplace, not the `version` option.
+- The instruction profile is **global to the daemon**, so shared by all your devcontainers (and `gortex instructions
+  switch` also writes the skills of Gortex in the home of the daemon container, which Claude Code does not read): a
+  devcontainer that asks for another `instructionsProfile` switches it back at its start. Give the same value
+  everywhere, or leave it empty where it must not change. The `@`-include of the profile text in
+  `~/.claude/CLAUDE.md` (`gortex install`) is not wired, since it would be written in the daemon container: that is what
+  the rules file is for.
+- A rule, even a mandatory one, is followed by Claude Code, not enforced: the hooks only block the calls that name an
+  indexed symbol, and a shell command (`ls`, `sed -n`…) is not stopped.
 - The version `latest` is resolved when the image is built: it is not refreshed afterwards (pin a version to control it).
 - GitHub Codespaces has no access to a host Docker: the feature does nothing useful there.
 
@@ -101,5 +116,6 @@ recommended). The daemon container is Alpine, on `amd64` or `arm64`.
 
 | Version | Notes |
 | ------- | ----- |
+| 1.2.0 | Switch the Gortex instruction profile to `full` and write `.claude/rules/gortex.md` by default (new options `instructionsProfile` and `rules`) |
 | 1.1.0 | Wire Claude Code with the Gortex plugin by default (new option `plugin`) |
 | 1.0.0 | Initial version |
