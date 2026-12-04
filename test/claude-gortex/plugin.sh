@@ -21,5 +21,8 @@ check "the plugin runs the shim" bash -c "claude plugin list --json | jq -e '.[]
 check "no .mcp.json written" bash -c "[ ! -e .mcp.json ]"
 check "no settings written" bash -c "[ ! -e .claude/settings.local.json ]"
 check "start.sh is idempotent" bash -c "/usr/local/share/claude-gortex/start.sh && [ \"\$(claude plugin list --json | jq '[.[] | select(.id == \"gortex@gortex\")] | length')\" = 1 ]"
+check "the instruction profile is full" bash -c "gortex instructions list 2>&1 | grep -q '^\* *full '"
+check "the rules file is written" test -s .claude/rules/gortex.md
+check "an existing rules file is kept" bash -c "echo mine > .claude/rules/gortex.md && /usr/local/share/claude-gortex/start.sh && [ \"\$(cat .claude/rules/gortex.md)\" = mine ]"
 
 reportResults

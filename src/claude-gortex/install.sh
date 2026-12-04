@@ -14,6 +14,16 @@ AUTOINIT=${AUTOINIT:-true}
 AGENTS=${AGENTS:-claude-code}
 HOOKMODE=${HOOKMODE:-deny}
 PLUGIN=${PLUGIN:-true}
+INSTRUCTIONSPROFILE=${INSTRUCTIONSPROFILE:-full}
+RULES=${RULES:-true}
+
+# The name of a profile is used in a pattern: letters, digits, '-' and '_' only (empty: leave the profile as it is)
+case "$INSTRUCTIONSPROFILE" in
+    *[!A-Za-z0-9_-]*)
+        echo "Invalid instructionsProfile '$INSTRUCTIONSPROFILE': a profile name (full, core, localization) or nothing is expected." >&2
+        exit 1
+        ;;
+esac
 
 # jq (merges the approval of the MCP server into the project's settings) and curl-free: Gortex itself
 # is downloaded and run in the daemon container, nothing of it is installed here.
@@ -40,6 +50,7 @@ install -d -m 755 "$SHARE"
 install -m 644 "$FEATURE_DIR/Dockerfile" "$SHARE/Dockerfile"
 install -m 755 "$FEATURE_DIR/start.sh" "$SHARE/start.sh"
 install -m 755 "$FEATURE_DIR/gortex-shim.sh" /usr/local/bin/gortex
+install -m 644 "$FEATURE_DIR/rules.md" "$SHARE/rules.md"
 
 cat >"$SHARE/options.env" <<OPTS
 VERSION='$VERSION'
@@ -47,5 +58,7 @@ AUTO_INIT='$AUTOINIT'
 AGENTS='$AGENTS'
 HOOK_MODE='$HOOKMODE'
 PLUGIN='$PLUGIN'
+INSTRUCTIONS_PROFILE='$INSTRUCTIONSPROFILE'
+RULES='$RULES'
 OPTS
 chmod 644 "$SHARE/options.env"

@@ -13,6 +13,7 @@
         "features": {
             "claude-gortex": {
                 "autoInit": false,
+                "rules": false,
                 "version": "latest"
             }
         }
