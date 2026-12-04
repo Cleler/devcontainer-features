@@ -1,0 +1,19 @@
+{
+    "daemon": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "claude-gortex": {
+                "hookMode": "enrich"
+            }
+        }
+    },
+    "no_init": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "claude-gortex": {
+                "autoInit": false,
+                "version": "latest"
+            }
+        }
+    }
+}

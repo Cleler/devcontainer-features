@@ -34,6 +34,7 @@ utils/internal-dependencies/graph/   # the dependency graph as an Excalidraw dra
 | `alpine-fix-dev-containers-oss-extension` | — | Replaces the glibc VSCodium server of the dev-containers-oss extension with the musl one on Alpine (a background watcher started by `postStartCommand`); does nothing elsewhere |
 | `claude-code` | `node` | Claude Code CLI |
 | `claude` | `claude-code` | Claude Code (CLI + VS Code extension), configuration shared between all devcontainers |
+| `claude-gortex` | `docker-outside-of-docker`, `claude` | Gortex (code knowledge graph, MCP) for Claude Code: its daemon runs in a container on the host's Docker, the project is wired to Claude Code |
 | `claude-plugin-devcontainer` | `claude` | Claude Code plugin with skills and agents for working in a devcontainer |
 
 **A `dependsOn` is resolved from the published registry, never from `src/`** (see "Testing"): a dependency has to be

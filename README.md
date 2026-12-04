@@ -42,6 +42,12 @@ The Claude Code CLI, installed globally.
 
 [📖 Documentation](./src/claude-code/README.md)
 
+### claude-gortex
+
+[Gortex](https://github.com/zzet/gortex) (code knowledge graph, MCP server) for Claude Code: its daemon runs in a container on the host's Docker, and the project is wired to Claude Code (CLI and VS Code extension).
+
+[📖 Documentation](./src/claude-gortex/README.md)
+
 ### claude-plugin-devcontainer
 
 A Claude Code plugin (`devcontainer`) with the skills and agents for working in a devcontainer.
@@ -112,6 +118,7 @@ Each feature documents its options and its requirements in its own README.
 | [alpine-fix-dev-containers-oss-extension](./src/alpine-fix-dev-containers-oss-extension) | Makes the dev-containers-oss extension's VSCodium server work on Alpine (musl build instead of glibc) | — | [README](./src/alpine-fix-dev-containers-oss-extension/README.md) |
 | [claude](./src/claude) | Claude Code CLI + VS Code extension, configuration shared between all devcontainers | `claude-code` | [README](./src/claude/README.md) |
 | [claude-code](./src/claude-code) | Claude Code CLI | `node` | [README](./src/claude-code/README.md) |
+| [claude-gortex](./src/claude-gortex) | Gortex daemon in a container on the host, wired to Claude Code (CLI + VS Code extension) | `docker-outside-of-docker`, `claude` | [README](./src/claude-gortex/README.md) |
 | [claude-plugin-devcontainer](./src/claude-plugin-devcontainer) | Claude Code plugin with skills and agents for working in a devcontainer | `claude` | [README](./src/claude-plugin-devcontainer/README.md) |
 | [common](./src/common) | Base of a development container: user `vscode` with sudo, git, Oh My Bash!, shell history | `shell-history`, `common-utils` (official), `git` (official) | [README](./src/common/README.md) |
 | [docker-outside-of-docker](./src/docker-outside-of-docker) | Docker CLI (Buildx, Compose) using the host's Docker socket | — | [README](./src/docker-outside-of-docker/README.md) |
@@ -129,7 +136,7 @@ Each feature documents its options and its requirements in its own README.
 
 The links between features are of three kinds, all declared in the `devcontainer-feature.json` of the feature (or, for the last one, in `utils/official-versions`):
 
-- **`dependsOn`**: the feature needs another one, which is installed automatically, and before it (`github-dev` needs `github-cli`; the chain `claude-plugin-devcontainer` → `claude` → `claude-code` → `node`; `common` bundles `shell-history` with the official `common-utils` and `git`). A dependency is resolved from the published registry, so it has to be released before what depends on it.
+- **`dependsOn`**: the feature needs another one, which is installed automatically, and before it (`github-dev` needs `github-cli`; `claude-gortex` needs `docker-outside-of-docker` and `claude`; the chain `claude-plugin-devcontainer` → `claude` → `claude-code` → `node`; `common` bundles `shell-history` with the official `common-utils` and `git`). A dependency is resolved from the published registry, so it has to be released before what depends on it.
 - **`installsAfter`**: only an order, nothing is installed. It applies only if both features are in the same devcontainer: the feature is then installed after the other one. It is how our features that need the user `vscode` or git (`node`, `docker-outside-of-docker`, `github-cli`, `github-dev`, `shell-history`) are placed after the official `common-utils` and `git`, whether they come from `common` or are added on their own.
 - **Adapted from**: the feature is a copy of an official one with our changes (Alpine support, a `dependsOn`...), kept up to date with it by Dependabot and the `sync-official-versions` workflow (see "Official versions" in [AGENTS.md](./AGENTS.md)).
 
