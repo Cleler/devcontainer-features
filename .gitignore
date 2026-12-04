@@ -2,4 +2,3 @@
 __pycache__/
 *.pyc
 .devcontainer/devcontainer-lock.json
-.claude/skills/generated/*

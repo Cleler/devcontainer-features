@@ -1,17 +1,17 @@
 {
   "permissions": {
     "allow": [
-      "mcp__gortex__analyze",
-      "mcp__gortex__capabilities",
-      "mcp__gortex__change",
-      "mcp__gortex__explore",
-      "mcp__gortex__read",
-      "mcp__gortex__recall",
-      "mcp__gortex__relations",
-      "mcp__gortex__response",
-      "mcp__gortex__search",
-      "mcp__gortex__trace",
-      "mcp__gortex__workspace"
+      "mcp__plugin_gortex_gortex__analyze",
+      "mcp__plugin_gortex_gortex__capabilities",
+      "mcp__plugin_gortex_gortex__change",
+      "mcp__plugin_gortex_gortex__explore",
+      "mcp__plugin_gortex_gortex__read",
+      "mcp__plugin_gortex_gortex__recall",
+      "mcp__plugin_gortex_gortex__relations",
+      "mcp__plugin_gortex_gortex__response",
+      "mcp__plugin_gortex_gortex__search",
+      "mcp__plugin_gortex_gortex__trace",
+      "mcp__plugin_gortex_gortex__workspace"
     ]
   }
 }
