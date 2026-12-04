@@ -3,7 +3,8 @@
         "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
         "features": {
             "claude-gortex": {
-                "hookMode": "enrich"
+                "hookMode": "enrich",
+                "plugin": false
             }
         }
     },
@@ -14,6 +15,12 @@
                 "autoInit": false,
                 "version": "latest"
             }
+        }
+    },
+    "plugin": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "claude-gortex": {}
         }
     }
 }

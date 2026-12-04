@@ -13,6 +13,7 @@ VERSION=${VERSION:-latest}
 AUTOINIT=${AUTOINIT:-true}
 AGENTS=${AGENTS:-claude-code}
 HOOKMODE=${HOOKMODE:-deny}
+PLUGIN=${PLUGIN:-true}
 
 # jq (merges the approval of the MCP server into the project's settings) and curl-free: Gortex itself
 # is downloaded and run in the daemon container, nothing of it is installed here.
@@ -45,5 +46,6 @@ VERSION='$VERSION'
 AUTO_INIT='$AUTOINIT'
 AGENTS='$AGENTS'
 HOOK_MODE='$HOOKMODE'
+PLUGIN='$PLUGIN'
 OPTS
 chmod 644 "$SHARE/options.env"
