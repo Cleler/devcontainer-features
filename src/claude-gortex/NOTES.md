@@ -2,7 +2,7 @@
 
 [Gortex](https://github.com/zzet/gortex) indexes the code of a project into a knowledge graph and serves it to Claude
 Code as an MCP server (plus hooks that steer the agent towards it). This feature runs the Gortex **daemon in its own
-container on the host's Docker** (like a CloudBeaver next to a project) and wires the project to Claude Code, for the
+container on the host's Docker**, shared by all your devcontainers (like a CloudBeaver) and wires the project to Claude Code, for the
 CLI and for the VS Code extension alike. Nothing of Gortex is installed in the devcontainer except a small `gortex`
 command that forwards to the daemon container.
 
@@ -20,33 +20,49 @@ command that forwards to the daemon container.
 
 ## How it works
 
+There is **one daemon for all the devcontainers** of the Docker host, so one global Gortex config (`~/.gortex` of the
+daemon, kept in the volume `gortex-data`: `config.yaml`, with the repositories it tracks, and the indexes), and, in
+each project, its own `.gortex.yaml`: this is the two-tier configuration of Gortex (the global one wins for the
+workspace of a repository). Several devcontainers can use the daemon at the same time (one session each).
+
 At each start of the devcontainer (`postStartCommand`, from the workspace folder), `start.sh`:
 
 1. finds the **host path** of the workspace, from the mounts of the devcontainer itself (`docker inspect`);
 2. builds, once, the image `claude-gortex:<version>` on the host (Alpine + the Gortex release, a Dockerfile of the
    feature, nothing to install on the host);
-3. starts the container `gortex-<hash of the host path>` (restart policy `unless-stopped`), **one per project**, running
-   `gortex daemon start` as the uid/gid of the devcontainer user, with the workspace mounted **at the same path** as in
-   the devcontainer and an index kept in the volume `gortex-<hash>-data` (it survives rebuilds of the devcontainer);
-4. tracks the workspace in the daemon (`gortex track`);
+3. makes sure the container `gortex` (restart policy `unless-stopped`, run as the uid/gid of the devcontainer user)
+   runs with this workspace mounted **at the same path** as in the devcontainer. The mounts of a container are fixed at
+   its creation, so when a project is not known yet the container is **recreated with the mounts of all the projects it
+   already served** (they are kept in its label `claude-gortex.mounts`): the sessions of the other devcontainers are cut
+   for a few seconds. The index and the config are in the volume, so nothing is lost;
+4. tracks the workspace in the daemon (`gortex track`, which records it in the global `config.yaml`);
 5. if `.mcp.json` does not declare gortex yet (`autoInit`), runs `gortex init --yes --agents=claude-code`: it writes
    `.mcp.json`, `.claude/settings.json`, `.claude/settings.local.json` (hooks), the generated skills, `AGENTS.md` and
    `CLAUDE.md`. It never touches a project that already declares gortex;
 6. approves the server in `.claude/settings.local.json` (`enabledMcpjsonServers`), so Claude Code does not ask.
 
 Everything Gortex generates calls `gortex` (`gortex mcp` in `.mcp.json`, `/usr/local/bin/gortex hook` in the hooks): the
-`gortex` command of the devcontainer is a shim running `docker exec -i -w <folder> <container> gortex …` (stdin and
+`gortex` command of the devcontainer is a shim running `docker exec -i -w <folder> gortex gortex …` (stdin and
 the terminal are forwarded). So the MCP server and the hooks work unchanged for the CLI and for the extension, and the
 other `gortex` commands (`gortex status`, `gortex query`…) work in the terminal. The files written in the project are
 yours: commit them, or add them to `.gitignore`.
 
-The daemon container is **not removed** with the devcontainer (it is on the host, and its index is worth keeping).
-Remove it by hand: `docker rm -f gortex-<hash>` (find it with `docker ps -a --filter label=claude-gortex=1`), then
-`docker volume rm gortex-<hash>-data`. To change the version, change the option and rebuild: a new image and a new
-container are made with the next start (remove the old container first, as above, to free it).
+To group projects (cross-repository queries), declare them in the global config, with the paths **seen by the daemon**
+(`/workspaces/<folder>`, the same as in each devcontainer), e.g. `gortex workspace set <repo> <slug> --global`. A project
+that is not mounted yet is served from the day its devcontainer starts for the first time.
+
+The daemon container is **not removed** with the devcontainers (it is on the host, shared, and its index is worth
+keeping). Remove it by hand: `docker rm -f gortex`, then `docker volume rm gortex-data`. To change the version, change
+the option, remove the container and start a devcontainer.
 
 ## Limits
 
+- Two projects with the same path in their devcontainer (`/workspaces/app` twice, from two places on the host) can't
+  both be served: the second one gets a warning and is left alone.
+- The daemon runs with the uid of the first devcontainer user that started it: devcontainers of other host users (other
+  uids) can't share it.
+- The daemon sees the folder of **each** project mounted in it (read-write), not only the one of the current devcontainer.
+- Two devcontainers starting for the first time at the same moment may race: start the second one again.
 - Gortex watches the files of the workspace through the bind mount: on Docker Desktop (Windows/macOS), file events may
   be late.
 - The hook (`deny` by default, the Gortex default) redirects the `Grep`, `Glob` and `Read` of Claude Code on indexed

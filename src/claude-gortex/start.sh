@@ -40,27 +40,59 @@ else
     host_source=$source
 fi
 
-key=$(printf '%s:%s' "$type" "$host_source" | sha1sum | cut -c1-12)
-container=gortex-$key
+# One daemon for all the devcontainers (and so one global config, ~/.gortex in the volume, with all the projects).
+# The mounts of a container are fixed at its creation: the ones it has are kept in a label, and a project it does not
+# know yet makes the container be recreated with all of them (the index and the config are in the volume).
+container=gortex
+volume=gortex-data
 image=claude-gortex:$VERSION
+entry=$type'|'$host_source'|'$dest
 
 if ! docker image inspect "$image" >/dev/null 2>&1; then
     log "building $image (Gortex $VERSION)"
     docker build -q -t "$image" --build-arg "GORTEX_VERSION=$VERSION" - <"$SHARE/Dockerfile" >/dev/null
 fi
 
-state=$(docker inspect -f '{{.State.Running}}' "$container" 2>/dev/null || echo missing)
+known="" state=missing
+if out=$(docker container inspect -f '{{.State.Running}}|{{index .Config.Labels "claude-gortex.mounts"}}' "$container" 2>/dev/null); then
+    state=${out%%|*}
+    known=${out#*|}
+fi
+
+case ";$known;" in
+    *";$entry;"*) ;;
+    *)
+        # a destination already taken by another source can't be served: both would be /workspaces/<same name>
+        case ";$known;" in
+            *"|$dest;"*) log "WARNING: $dest is already mounted in the daemon from another place: this project is not served"; exit 1 ;;
+        esac
+        known=${known:+$known;}$entry
+        if [ "$state" != missing ]; then
+            log "a new project ($dest): recreating $container with its mount"
+            docker stop -t 30 "$container" >/dev/null
+            docker rm "$container" >/dev/null
+            state=missing
+        fi
+        ;;
+esac
+
 case "$state" in
     true) ;;
     false) log "starting $container"; docker start "$container" >/dev/null ;;
     *)
         log "creating $container"
+        mount_args=()
+        IFS=';' read -ra entries <<<"$known"
+        for e in "${entries[@]}"; do
+            IFS='|' read -r _type _source _dest <<<"$e"
+            mount_args+=(-v "$_source:$_dest")
+        done
         docker run -d --name "$container" --restart unless-stopped \
-            --label claude-gortex=1 \
+            --label claude-gortex=1 --label "claude-gortex.mounts=$known" \
             --user "$(id -u):$(id -g)" \
-            -v "$container-data:/gortex-home/.gortex" \
-            -v "$host_source:$dest" \
-            "$image" gortex daemon start >/dev/null
+            -v "$volume:/gortex-home/.gortex" \
+            "${mount_args[@]}" \
+            "$image" sh -c 'rm -f "$HOME"/.gortex/cache/daemon.pid "$HOME"/.gortex/cache/daemon.sock; exec gortex daemon start' >/dev/null
         ;;
 esac
 
