@@ -31,6 +31,10 @@ jobs:
               - './**/claude/**'
               - '!**/README.md'
               - '!**/NOTES.md'
+            claude-gortex:
+              - './**/claude-gortex/**'
+              - '!**/README.md'
+              - '!**/NOTES.md'
             claude-code:
               - './**/claude-code/**'
               - '!**/README.md'

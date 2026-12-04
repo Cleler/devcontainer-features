@@ -1,0 +1,43 @@
+{
+    "name": "Claude Gortex",
+    "id": "claude-gortex",
+    "version": "1.0.0",
+    "description": "Gortex (code knowledge graph, MCP server) for Claude Code (CLI and VS Code extension): the daemon runs in its own container on the host's Docker, the project is wired to Claude Code automatically",
+    "documentationURL": "https://github.com/Cleler/devcontainer-features/tree/main/src/claude-gortex",
+    "licenseURL": "https://github.com/Cleler/devcontainer-features/blob/main/LICENSE",
+    "options": {
+        "version": {
+            "type": "string",
+            "proposals": [
+                "latest",
+                "v0.64.12"
+            ],
+            "default": "latest",
+            "description": "Gortex release to run in the daemon container ('latest' or a tag such as v0.64.12)."
+        },
+        "autoInit": {
+            "type": "boolean",
+            "default": true,
+            "description": "Run 'gortex init' in the project when its .mcp.json does not declare gortex yet (writes .mcp.json, .claude/settings*.json, skills, AGENTS.md and CLAUDE.md)."
+        },
+        "agents": {
+            "type": "string",
+            "default": "claude-code",
+            "description": "Agents configured by 'gortex init' (comma-separated, as the --agents flag of Gortex)."
+        },
+        "hookMode": {
+            "type": "string",
+            "enum": [
+                "deny",
+                "enrich"
+            ],
+            "default": "deny",
+            "description": "Posture of the Claude Code hooks: 'deny' redirects Grep/Glob/Read of indexed source to Gortex, 'enrich' never denies and appends graph context after the tool."
+        }
+    },
+    "dependsOn": {
+        "ghcr.io/Cleler/devcontainer-features/docker-outside-of-docker:1": {},
+        "ghcr.io/Cleler/devcontainer-features/claude:1": {}
+    },
+    "postStartCommand": "/usr/local/share/claude-gortex/start.sh || true"
+}
