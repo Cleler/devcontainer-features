@@ -1,4 +1,9 @@
-.claude/settings.local.json
+**/.claude/**
+!**/.claude/settings.json
+!**/.claude/skills/
+!**/.claude/skills/add-devcontainer-feature
+!**/.claude/skills/add-devcontainer-feature/SKILL.md
+
 __pycache__/
 *.pyc
 .devcontainer/devcontainer-lock.json
