@@ -51,6 +51,11 @@
             "type": "string",
             "default": "/var/run/docker-host.sock",
             "description": "Path where the Docker socket is mounted inside the container. For rootless Docker, override the mount in devcontainer.json to map your host socket to this path."
+        },
+        "alwaysUseSocketProxy": {
+            "type": "boolean",
+            "default": false,
+            "description": "Always proxy the host Docker socket (using socat) instead of changing the GID of the container's docker group to match it. Processes that start before that change, such as the container's own command, keep their old group list and cannot use the socket without the proxy."
         }
     },
     "entrypoint": "/usr/local/share/docker-init.sh",
